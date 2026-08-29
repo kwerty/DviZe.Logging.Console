@@ -37,21 +37,24 @@ public sealed class DviZeConsoleTemplateWritingContext
     {
         if (pos > 0)
         {
-            var width = System.Console.WindowWidth;
+            if (!System.Console.IsOutputRedirected)
+            {
+                var width = System.Console.WindowWidth;
 
-            if (pos < width)
-            {
-                // Fill background color to the end of the line.
-                if (options.EffectiveColorBehavior == LoggerColorBehavior.Enabled)
+                if (pos < width)
                 {
-                    textWriter.Write(DviZeConsoleColor.backgroundFillCode);
+                    // Fill background color to the end of the line.
+                    if (options.EffectiveColorBehavior == LoggerColorBehavior.Enabled)
+                    {
+                        textWriter.Write(DviZeConsoleColor.backgroundFillCode);
+                    }
                 }
-            }
-            else if (pos == width)
-            {
-                // Workaround for ANSI wrap ambiguity. Causes an additional empty line to
-                // be printed if the line width matches the window width exactly.
-                textWriter.Write('░');
+                else if (pos == width)
+                {
+                    // Workaround for ANSI wrap ambiguity. Causes an additional empty line to
+                    // be printed if the line width matches the window width exactly.
+                    textWriter.Write('░');
+                }
             }
 
             textWriter.WriteLine();

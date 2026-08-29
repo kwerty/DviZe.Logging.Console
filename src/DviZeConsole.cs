@@ -82,7 +82,7 @@ public sealed class DviZeConsole<TTemplate> : ConsoleFormatter, IDisposable wher
 
         if (options.EffectiveColorBehavior == LoggerColorBehavior.Enabled)
         {
-            writingContext.Write(DviZeConsoleColor.colorResetCode);
+            writingContext.WriteAnsiCodes(DviZeConsoleColor.colorResetCode);
         }
     }
 
