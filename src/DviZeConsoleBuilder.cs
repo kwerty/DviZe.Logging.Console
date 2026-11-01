@@ -31,7 +31,7 @@ public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConso
 
     public DviZeConsoleBuilder<TTemplate> UseTimestampFormat(string timestampFormat)
     {
-        ValidateTimestampFormat(timestampFormat);
+        ValidateTimestampFormat(timestampFormat, nameof(timestampFormat));
         options.TimestampFormat = timestampFormat;
         return this;
     }
@@ -98,16 +98,16 @@ public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConso
         return this;
     }
 
-    static void ValidateTimestampFormat(string timestampFormat)
+    static void ValidateTimestampFormat(string timestampFormat, string paramName)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(timestampFormat, nameof(timestampFormat));
+        ArgumentException.ThrowIfNullOrWhiteSpace(timestampFormat, paramName);
         try
         {
             _ = DateTime.UtcNow.ToString(timestampFormat);
         }
         catch (FormatException)
         {
-            throw new ArgumentOutOfRangeException(nameof(timestampFormat));
+            throw new ArgumentOutOfRangeException(paramName);
         }
     }
 }

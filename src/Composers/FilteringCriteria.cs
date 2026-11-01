@@ -25,7 +25,7 @@ public sealed class FilteringCriteria
 
     public static FilteringCriteria FilterByNamespace(string namesp, bool matchNamespaceExactly = false)
     {
-        ValidateNamespace(namesp);
+        ValidateNamespace(namesp, nameof(namesp));
         return new FilteringCriteria { Namespace = namesp, MatchNamespaceExactly = matchNamespaceExactly };
     }
 
@@ -37,15 +37,15 @@ public sealed class FilteringCriteria
 
     public static readonly FilteringCriteria None = new();
 
-    static void ValidateNamespace(string namesp)
+    static void ValidateNamespace(string namesp, string paramName)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(namesp, nameof(namesp));
+        ArgumentException.ThrowIfNullOrWhiteSpace(namesp, paramName);
 
         foreach (var segment in namesp.Split('.'))
         {
             if (!UnicodeCharacterUtilities.IsValidIdentifier(segment))
             {
-                throw new ArgumentOutOfRangeException(nameof(namesp));
+                throw new ArgumentOutOfRangeException(paramName);
             }
         }
     }
