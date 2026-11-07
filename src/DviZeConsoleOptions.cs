@@ -21,7 +21,7 @@ public abstract class DviZeConsoleOptions // Todo: Use 'closed' modifier when .N
 
     public LoggerColorBehavior EffectiveColorBehavior { get; internal set; }
 
-    public Dictionary<LogLevel, DviZeConsoleColorPair> DefaultColors { get; set; } = new()
+    public IDictionary<LogLevel, DviZeConsoleColorPair> DefaultColors { get; } = new Dictionary<LogLevel, DviZeConsoleColorPair>
     {
         [LogLevel.Trace] = new(DviZeConsoleColor.Magenta, DviZeConsoleColor.Default),
         [LogLevel.Debug] = new(DviZeConsoleColor.Magenta, DviZeConsoleColor.Default),
@@ -48,10 +48,9 @@ public sealed class DviZeConsoleOptions<TTemplate>
     {
         var errors = new List<string>();
 
-        if (options.DefaultColors == null
-            || options.DefaultColors.Count != 6)
+        if (options.DefaultColors.Count != 6)
         {
-            errors.Add($"{nameof(DviZeConsoleOptions)}.{nameof(DefaultColors)} must not be null, and must contain entries for all six log levels.");
+            errors.Add($"{nameof(DviZeConsoleOptions)}.{nameof(DefaultColors)} must contain entries for all six log levels.");
         }
         else
         {

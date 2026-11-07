@@ -58,27 +58,18 @@ public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConso
     {
         ArgumentNullException.ThrowIfNull(colorMap, nameof(colorMap));
 
-        if (colorMap.Count == 0)
-        {
-            return this;
-        }
-
-        var merged = new Dictionary<LogLevel, DviZeConsoleColorPair>(options.DefaultColors);
         foreach (var (logLevel, colorPair) in colorMap)
         {
-            merged[logLevel] = DviZeConsoleColorPair.Merge(merged[logLevel], colorPair);
+            ConfigureDefaultColors(logLevel, colorPair);
         }
 
-        options.DefaultColors = merged;
         return this;
     }
 
     public DviZeConsoleBuilder<TTemplate> ConfigureDefaultColors(LogLevel logLevel, DviZeConsoleColorPair colorPair)
     {
-        return ConfigureDefaultColors(new Dictionary<LogLevel, DviZeConsoleColorPair>
-        {
-            [logLevel] = colorPair,
-        });
+        options.DefaultColors[logLevel] = DviZeConsoleColorPair.Merge(options.DefaultColors[logLevel], colorPair);
+        return this;
     }
 
     public DviZeConsoleBuilder<TTemplate> ConfigureDefaultForegroundColor(LogLevel logLevel, DviZeConsoleColor color)
