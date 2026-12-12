@@ -2,7 +2,7 @@ using Microsoft.Extensions.Logging.Console;
 
 namespace Kwerty.DviZe.Logging.Console.Templates.Components;
 
-public class Painter(DviZeConsoleColorPair initial = default) : DviZeConsoleTemplate, IPainter // Todo: Use 'closed' modifier when .NET 11 is released.
+public class Painter(DviZeConsoleColorPair initial = default) : DviZeConsoleTemplate, IPainter
 {
     protected DviZeConsoleColorPair colorPair;
 

@@ -7,7 +7,7 @@ using System.Linq;
 
 namespace Kwerty.DviZe.Logging.Console;
 
-public abstract class DviZeConsoleOptions // Todo: Use 'closed' modifier when .NET 11 is released.
+public abstract class DviZeConsoleOptions
 {
     public bool LoggerCategoriesAreUnbounded { get; set; }
 
