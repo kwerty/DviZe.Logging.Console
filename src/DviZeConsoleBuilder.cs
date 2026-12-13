@@ -106,9 +106,10 @@ public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConso
     static void ValidateTimestampFormat(string timestampFormat, string paramName)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(timestampFormat, paramName);
+
         try
         {
-            _ = DateTime.UtcNow.ToString(timestampFormat);
+            _ = DateTimeOffset.UtcNow.ToString(timestampFormat);
         }
         catch (FormatException)
         {

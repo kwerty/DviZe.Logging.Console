@@ -60,6 +60,22 @@ public sealed class DviZeConsoleOptions<TTemplate>
             }
         }
 
+        if (string.IsNullOrWhiteSpace(options.TimestampFormat))
+        {
+            errors.Add($"{nameof(DviZeConsoleOptions)}.{nameof(TimestampFormat)} must not be empty.");
+        }
+        else
+        {
+            try
+            {
+                _ = DateTimeOffset.UtcNow.ToString(options.TimestampFormat);
+            }
+            catch (FormatException)
+            {
+                errors.Add($"{nameof(DviZeConsoleOptions)}.{nameof(TimestampFormat)} isn't a valid format.");
+            }
+        }
+
         return errors.Count == 0
             ? ValidateOptionsResult.Success
             : ValidateOptionsResult.Fail(errors);
