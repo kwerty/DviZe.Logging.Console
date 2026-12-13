@@ -26,6 +26,11 @@ public abstract class FilteredComposerBase<TTemplate>
 
         if (filteringCriteria.Namespace != null)
         {
+            if (logEntry.Namespace == null)
+            {
+                return;
+            }
+
             if (filteringCriteria.MatchNamespaceExactly)
             {
                 if (!logEntry.Namespace.Equals(filteringCriteria.Namespace, StringComparison.Ordinal))
