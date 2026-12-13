@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Console;
+using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
 
@@ -7,11 +8,11 @@ namespace Kwerty.DviZe.Logging.Console;
 
 public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConsoleTemplate
 {
-    readonly DviZeConsoleOptions<TTemplate> options;
+    readonly OptionsBuilder<DviZeConsoleOptions<TTemplate>> optionsBuilder;
 
-    internal DviZeConsoleBuilder(DviZeConsoleOptions<TTemplate> options)
+    internal DviZeConsoleBuilder(OptionsBuilder<DviZeConsoleOptions<TTemplate>> optionsBuilder)
     {
-        this.options = options;
+        this.optionsBuilder = optionsBuilder;
     }
 
     /// <summary>
@@ -25,32 +26,32 @@ public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConso
     /// </summary>
     public DviZeConsoleBuilder<TTemplate> LoggerCategoriesAreUnbounded(bool loggerCategoriesAreUnbounded)
     {
-        options.LoggerCategoriesAreUnbounded = loggerCategoriesAreUnbounded;
+        optionsBuilder.Configure(options => options.LoggerCategoriesAreUnbounded = loggerCategoriesAreUnbounded);
         return this;
     }
 
     public DviZeConsoleBuilder<TTemplate> UseTimestampFormat(string timestampFormat)
     {
         ValidateTimestampFormat(timestampFormat, nameof(timestampFormat));
-        options.TimestampFormat = timestampFormat;
+        optionsBuilder.Configure(options => options.TimestampFormat = timestampFormat);
         return this;
     }
 
     public DviZeConsoleBuilder<TTemplate> UseUtcTimestamp(bool useUtcTimestamp)
     {
-        options.UseUtcTimestamp = useUtcTimestamp;
+        optionsBuilder.Configure(options => options.UseUtcTimestamp = useUtcTimestamp);
         return this;
     }
 
     public DviZeConsoleBuilder<TTemplate> IncludeScopes(bool includeScopes)
     {
-        options.IncludeScopes = includeScopes;
+        optionsBuilder.Configure(options => options.IncludeScopes = includeScopes);
         return this;
     }
 
     public DviZeConsoleBuilder<TTemplate> UseColorBehavior(LoggerColorBehavior colorBehavior)
     {
-        options.ColorBehavior = colorBehavior;
+        optionsBuilder.Configure(options => options.ColorBehavior = colorBehavior);
         return this;
     }
 
@@ -68,7 +69,7 @@ public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConso
 
     public DviZeConsoleBuilder<TTemplate> ConfigureDefaultColors(LogLevel logLevel, DviZeConsoleColorPair colorPair)
     {
-        options.DefaultColors[logLevel] = DviZeConsoleColorPair.Merge(options.DefaultColors[logLevel], colorPair);
+        optionsBuilder.Configure(options => options.DefaultColors[logLevel] = DviZeConsoleColorPair.Merge(options.DefaultColors[logLevel], colorPair));
         return this;
     }
 
@@ -79,13 +80,26 @@ public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConso
         => ConfigureDefaultColors(logLevel, new DviZeConsoleColorPair(default, color));
 
     public DviZeConsoleBuilder<TTemplate> AddComposer<TComposer>() where TComposer : DviZeConsoleComposer, IDviZeConsoleComposer<TTemplate>, new()
-        => AddComposer(new TComposer());
+        => AddComposer(() => new TComposer());
 
-    public DviZeConsoleBuilder<TTemplate> AddComposer<TComposer>(TComposer composer) where TComposer : DviZeConsoleComposer, IDviZeConsoleComposer<TTemplate>
+    public DviZeConsoleBuilder<TTemplate> AddComposer<TComposer>(Func<TComposer> factory) where TComposer : DviZeConsoleComposer, IDviZeConsoleComposer<TTemplate>
     {
-        ArgumentNullException.ThrowIfNull(composer, nameof(composer));
-        composer.options = options;
-        options.composers = [.. options.composers, composer];
+        ArgumentNullException.ThrowIfNull(factory, nameof(factory));
+
+        optionsBuilder.Configure(options =>
+        {
+            var composer = factory();
+
+            if (composer == null
+                || composer.options != null)
+            {
+                throw new InvalidOperationException("The factory must return a new composer.");
+            }
+
+            composer.options = options;
+            options.composers = [.. options.composers, composer];
+        });
+
         return this;
     }
 
