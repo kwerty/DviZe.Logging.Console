@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging.Console;
 using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
 namespace Kwerty.DviZe.Logging.Console;
@@ -13,6 +14,7 @@ public abstract class DviZeConsoleOptions
 
     public bool IncludeScopes { get; set; } = true;
 
+    [StringSyntax(StringSyntaxAttribute.DateTimeFormat)]
     public string TimestampFormat { get; set; } = "HH:mm:ss";
 
     public bool UseUtcTimestamp { get; set; }

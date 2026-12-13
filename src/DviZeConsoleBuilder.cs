@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging.Console;
 using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Kwerty.DviZe.Logging.Console;
 
@@ -30,7 +31,7 @@ public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConso
         return this;
     }
 
-    public DviZeConsoleBuilder<TTemplate> UseTimestampFormat(string timestampFormat)
+    public DviZeConsoleBuilder<TTemplate> UseTimestampFormat([StringSyntax(StringSyntaxAttribute.DateTimeFormat)] string timestampFormat)
     {
         ValidateTimestampFormat(timestampFormat, nameof(timestampFormat));
         optionsBuilder.Configure(options => options.TimestampFormat = timestampFormat);
