@@ -70,6 +70,7 @@ public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConso
 
     public DviZeConsoleBuilder<TTemplate> ConfigureDefaultColors(LogLevel logLevel, DviZeConsoleColorPair colorPair)
     {
+        ArgumentOutOfRangeException.ThrowIfEqual(logLevel, LogLevel.None, nameof(logLevel));
         optionsBuilder.Configure(options => options.DefaultColors[logLevel] = DviZeConsoleColorPair.Merge(options.DefaultColors[logLevel], colorPair));
         return this;
     }
