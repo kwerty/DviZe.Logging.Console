@@ -11,10 +11,10 @@ public sealed class DviZeConsole<TTemplate> : ConsoleFormatter, IDisposable wher
 {
     [ThreadStatic] static TTemplate templateThreadStatic;
     [ThreadStatic] static DviZeConsoleTemplateWritingContext templateWritingContextThreadStatic;
-    DviZeConsoleOptions<TTemplate> options;
+    DviZeConsoleOptions options;
     readonly IDisposable optionsSubscription;
 
-    public DviZeConsole(string name, IOptionsMonitor<DviZeConsoleOptions<TTemplate>> options)
+    internal DviZeConsole(string name, IOptionsMonitor<DviZeConsoleOptions> options)
         : base(name)
     {
         this.options = options.Get(Name);
@@ -63,12 +63,12 @@ public sealed class DviZeConsole<TTemplate> : ConsoleFormatter, IDisposable wher
         }
     }
 
-    static void WriteCore<TState>(in DviZeConsoleLogEntry<TState> dviZeLogEntry, TextWriter textWriter, DviZeConsoleOptions<TTemplate> options)
+    static void WriteCore<TState>(in DviZeConsoleLogEntry<TState> dviZeLogEntry, TextWriter textWriter, DviZeConsoleOptions options)
     {
         var template = templateThreadStatic ??= new TTemplate();
         template.Reset(options);
 
-        foreach (var composer in options.composers)
+        foreach (IDviZeConsoleComposer<TTemplate> composer in options.composers)
         {
             composer.Compose(in dviZeLogEntry, template);
         }

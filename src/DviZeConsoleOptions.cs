@@ -8,11 +8,9 @@ using System.Linq;
 
 namespace Kwerty.DviZe.Logging.Console;
 
-public abstract class DviZeConsoleOptions
+public sealed class DviZeConsoleOptions : IValidateOptions<DviZeConsoleOptions>
 {
-    private protected DviZeConsoleOptions()
-    {
-    }
+    internal DviZeConsoleComposer[] composers = []; // Untyped, but only contains composers matching the console's template.
 
     public bool LoggerCategoriesAreUnbounded { get; set; }
 
@@ -47,14 +45,8 @@ public abstract class DviZeConsoleOptions
         [LogLevel.Error] = new(DviZeConsoleColor.Red, DviZeConsoleColor.Default),
         [LogLevel.Critical] = new(DviZeConsoleColor.Red, DviZeConsoleColor.Default),
     };
-}
 
-public sealed class DviZeConsoleOptions<TTemplate>
-    : DviZeConsoleOptions, IValidateOptions<DviZeConsoleOptions<TTemplate>> where TTemplate : IDviZeConsoleTemplate
-{
-    internal IDviZeConsoleComposer<TTemplate>[] composers = [];
-
-    ValidateOptionsResult IValidateOptions<DviZeConsoleOptions<TTemplate>>.Validate(string name, DviZeConsoleOptions<TTemplate> options)
+    ValidateOptionsResult IValidateOptions<DviZeConsoleOptions>.Validate(string name, DviZeConsoleOptions options)
     {
         var errors = new List<string>();
 

@@ -7,12 +7,12 @@ using System;
 
 namespace Kwerty.DviZe.Logging.Console;
 
-internal sealed class DviZeConsoleConfigureOptions<TTemplate>(ILoggerProviderConfiguration<ConsoleLoggerProvider> providerConfiguration)
-    : IConfigureNamedOptions<DviZeConsoleOptions<TTemplate>> where TTemplate : IDviZeConsoleTemplate
+internal sealed class DviZeConsoleConfigureOptions(ILoggerProviderConfiguration<ConsoleLoggerProvider> providerConfiguration)
+    : IConfigureNamedOptions<DviZeConsoleOptions>
 {
-    public void Configure(DviZeConsoleOptions<TTemplate> options) => Configure(Options.DefaultName, options);
+    public void Configure(DviZeConsoleOptions options) => Configure(Options.DefaultName, options);
 
-    public void Configure(string name, DviZeConsoleOptions<TTemplate> options)
+    public void Configure(string name, DviZeConsoleOptions options)
     {
         var configuration = providerConfiguration.Configuration;
 

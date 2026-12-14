@@ -9,9 +9,9 @@ namespace Kwerty.DviZe.Logging.Console;
 
 public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConsoleTemplate
 {
-    readonly OptionsBuilder<DviZeConsoleOptions<TTemplate>> optionsBuilder;
+    readonly OptionsBuilder<DviZeConsoleOptions> optionsBuilder;
 
-    internal DviZeConsoleBuilder(OptionsBuilder<DviZeConsoleOptions<TTemplate>> optionsBuilder)
+    internal DviZeConsoleBuilder(OptionsBuilder<DviZeConsoleOptions> optionsBuilder)
     {
         this.optionsBuilder = optionsBuilder;
     }

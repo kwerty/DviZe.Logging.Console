@@ -52,17 +52,17 @@ public static class LoggingBuilderExtensions
 
         // DviZeConsoleConfigureOptions maps configuration by hand.
         // This is required for AOT support, as the built-in configuration binding relies on reflection.
-        loggingBuilder.Services.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigureOptions<DviZeConsoleOptions<TTemplate>>, DviZeConsoleConfigureOptions<TTemplate>>());
+        loggingBuilder.Services.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigureOptions<DviZeConsoleOptions>, DviZeConsoleConfigureOptions>());
 
-        loggingBuilder.Services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<DviZeConsoleOptions<TTemplate>>, DviZeConsoleOptions<TTemplate>>());
+        loggingBuilder.Services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<DviZeConsoleOptions>, DviZeConsoleOptions>());
 
-        var optionsBuilder = loggingBuilder.Services.AddOptions<DviZeConsoleOptions<TTemplate>>(name);
+        var optionsBuilder = loggingBuilder.Services.AddOptions<DviZeConsoleOptions>(name);
 
-        loggingBuilder.Services.AddSingleton<IOptionsChangeTokenSource<DviZeConsoleOptions<TTemplate>>>(svc =>
-            new ConfigurationChangeTokenSource<DviZeConsoleOptions<TTemplate>>(name, svc.GetRequiredService<ILoggerProviderConfiguration<ConsoleLoggerProvider>>().Configuration));
+        loggingBuilder.Services.AddSingleton<IOptionsChangeTokenSource<DviZeConsoleOptions>>(svc =>
+            new ConfigurationChangeTokenSource<DviZeConsoleOptions>(name, svc.GetRequiredService<ILoggerProviderConfiguration<ConsoleLoggerProvider>>().Configuration));
 
         loggingBuilder.Services.AddSingleton<ConsoleFormatter>(svc =>
-            new DviZeConsole<TTemplate>(name, svc.GetRequiredService<IOptionsMonitor<DviZeConsoleOptions<TTemplate>>>()));
+            new DviZeConsole<TTemplate>(name, svc.GetRequiredService<IOptionsMonitor<DviZeConsoleOptions>>()));
 
         // Doesn't change the formatter if one has already been set.
         loggingBuilder.AddConsole(options => options.FormatterName ??= name);
