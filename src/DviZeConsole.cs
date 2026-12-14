@@ -18,6 +18,13 @@ public sealed class DviZeConsole<TTemplate> : ConsoleFormatter, IDisposable wher
         : base(name)
     {
         this.options = options.Get(Name);
+
+        if (OperatingSystem.IsWindows()
+            && this.options.EffectiveColorBehavior == LoggerColorBehavior.Enabled)
+        {
+            EnableAnsiOnWindows();
+        }
+
         optionsSubscription = options.OnChange((opts, name) =>
         {
             if (name == Name)
@@ -83,6 +90,17 @@ public sealed class DviZeConsole<TTemplate> : ConsoleFormatter, IDisposable wher
         if (options.EffectiveColorBehavior == LoggerColorBehavior.Enabled)
         {
             writingContext.WriteAnsiCodes(DviZeConsoleColor.colorResetCode);
+        }
+    }
+
+    static void EnableAnsiOnWindows()
+    {
+        var handle = Win32.GetStdHandle(Win32.STD_OUTPUT_HANDLE);
+
+        if (Win32.GetConsoleMode(handle, out var mode)
+            && (mode & Win32.ENABLE_VIRTUAL_TERMINAL_PROCESSING) == 0)
+        {
+            Win32.SetConsoleMode(handle, mode | Win32.ENABLE_VIRTUAL_TERMINAL_PROCESSING);
         }
     }
 
