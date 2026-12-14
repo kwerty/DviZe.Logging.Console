@@ -12,7 +12,7 @@ public class ExampleBackgroundService(ILogger<ExampleBackgroundService> logger) 
     {
         await Task.Delay(1000);
 
-        logger.LogDebug("Hello {user}, today is {dayName:dddd}.", Environment.UserName, DateTime.Now);
+        logger.LogInformation("Hello {user}, today is {dayName:dddd}.", Environment.UserName, DateTime.Now);
 
         await Task.Delay(1000);
 

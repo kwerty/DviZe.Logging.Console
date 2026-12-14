@@ -23,8 +23,19 @@ public class Program
             .AddDviZeConsole(consoleBuilder =>
             {
                 consoleBuilder
-                    .AddComposer<CustomComposer>()
+                    // Custom composer that hides the EventId field when it's 0.
+                    // It has a parameterless constructor, so no factory is needed.
+                    .AddComposer<HideZeroEventIdComposer>()
+
+                    // Custom composer that rewrites every category in a given namespace.
+                    // It derives from FilteredComposerBase, which does the namespace matching.
+                    // The factory runs on every config change, so it must return a new instance every time.
+                    .AddComposer(() => new RewriteNamespaceComposer("Microsoft", "**MS**"))
+
+                    // Built-in composer that colors a namespace.
+                    // It matches the log entry's category, not the rewritten text, so **MS** still shows in cyan.
                     .UseForegroundColorForNamespace("Microsoft", DviZeConsoleColor.Cyan)
+
                     .ConfigureDefaultColors(new Dictionary<LogLevel, DviZeConsoleColorPair>()
                     {
                         [LogLevel.Trace] = new(DviZeConsoleColor.White, DviZeConsoleColor.Default),
