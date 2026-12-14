@@ -6,6 +6,8 @@
     <Nullable>disable</Nullable>
     <RootNamespace>Kwerty.DviZe.Logging.Console</RootNamespace>
     <Version>1.0.0.0</Version>
+    <IsAotCompatible>true</IsAotCompatible>
+    <EnableConfigurationBindingGenerator>true</EnableConfigurationBindingGenerator>
     <Copyright>Copyright (c) 2026 Kwerty</Copyright>
   </PropertyGroup>
 

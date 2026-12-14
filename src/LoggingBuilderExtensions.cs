@@ -1,5 +1,4 @@
 ﻿using Kwerty.DviZe.Logging.Console.Templates;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
@@ -51,19 +50,13 @@ public static class LoggingBuilderExtensions
 
         loggingBuilder.AddConfiguration();
 
+        // DviZeConsoleConfigureOptions maps configuration by hand.
+        // This is required for AOT support, as the built-in configuration binding relies on reflection.
+        loggingBuilder.Services.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigureOptions<DviZeConsoleOptions<TTemplate>>, DviZeConsoleConfigureOptions<TTemplate>>());
+
         loggingBuilder.Services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<DviZeConsoleOptions<TTemplate>>, DviZeConsoleOptions<TTemplate>>());
 
-        var optionsBuilder = loggingBuilder.Services.AddOptions<DviZeConsoleOptions<TTemplate>>(name)
-            .Configure<ILoggerProviderConfiguration<ConsoleLoggerProvider>>((options, configuration) =>
-            {
-                // Configuration is bound from three sections in order, overwriting as it goes:
-                configuration.Configuration.GetSection("FormatterOptions").Bind(options); // 1. Logging:Console:FormatterOptions (where Microsoft's formatters read their settings).
-                configuration.Configuration.GetSection(nameof(DviZeConsole<>)).Bind(options); // 2. Logging:Console:DviZeConsole.
-                if (!string.Equals(name, nameof(DviZeConsole<>), StringComparison.OrdinalIgnoreCase))
-                {
-                    configuration.Configuration.GetSection(nameof(DviZeConsole<>)).GetSection(name).Bind(options); // 3. Logging:Console:DviZeConsole:Foo (named console).
-                }
-            });
+        var optionsBuilder = loggingBuilder.Services.AddOptions<DviZeConsoleOptions<TTemplate>>(name);
 
         loggingBuilder.Services.AddSingleton<IOptionsChangeTokenSource<DviZeConsoleOptions<TTemplate>>>(svc =>
             new ConfigurationChangeTokenSource<DviZeConsoleOptions<TTemplate>>(name, svc.GetRequiredService<ILoggerProviderConfiguration<ConsoleLoggerProvider>>().Configuration));
