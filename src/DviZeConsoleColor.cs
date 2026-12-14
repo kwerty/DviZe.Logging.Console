@@ -24,7 +24,7 @@ public readonly record struct DviZeConsoleColor
             Default,
             Black, DarkRed, DarkGreen, DarkYellow, DarkBlue, DarkMagenta, DarkCyan, Gray,
             DarkGray, Red, Green, Yellow, Blue, Magenta, Cyan, White,
-        }.ToDictionary(c => c.ToString(), c => c);
+        }.ToDictionary(c => c.ToString(), c => c, StringComparer.OrdinalIgnoreCase);
     }
 
     DviZeConsoleColor(string foregroundCode, string backgroundCode, [CallerMemberName] string name = null)
