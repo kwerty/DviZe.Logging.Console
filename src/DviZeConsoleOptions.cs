@@ -21,7 +21,18 @@ public abstract class DviZeConsoleOptions
 
     public LoggerColorBehavior ColorBehavior { get; set; }
 
-    public LoggerColorBehavior EffectiveColorBehavior { get; internal set; }
+    public LoggerColorBehavior EffectiveColorBehavior
+    {
+        get
+        {
+            if (ColorBehavior == LoggerColorBehavior.Default)
+            {
+                return ConsoleUtils.EmitAnsiColorCodes ? LoggerColorBehavior.Enabled : LoggerColorBehavior.Disabled;
+            }
+
+            return ColorBehavior;
+        }
+    }
 
     public IDictionary<LogLevel, DviZeConsoleColorPair> DefaultColors { get; } = new Dictionary<LogLevel, DviZeConsoleColorPair>
     {
@@ -35,16 +46,9 @@ public abstract class DviZeConsoleOptions
 }
 
 public sealed class DviZeConsoleOptions<TTemplate>
-    : DviZeConsoleOptions, IPostConfigureOptions<DviZeConsoleOptions<TTemplate>>, IValidateOptions<DviZeConsoleOptions<TTemplate>> where TTemplate : IDviZeConsoleTemplate
+    : DviZeConsoleOptions, IValidateOptions<DviZeConsoleOptions<TTemplate>> where TTemplate : IDviZeConsoleTemplate
 {
     internal IDviZeConsoleComposer<TTemplate>[] composers = [];
-
-    void IPostConfigureOptions<DviZeConsoleOptions<TTemplate>>.PostConfigure(string name, DviZeConsoleOptions<TTemplate> options)
-    {
-        options.EffectiveColorBehavior = options.ColorBehavior != LoggerColorBehavior.Default
-            ? options.ColorBehavior
-            : ConsoleUtils.EmitAnsiColorCodes ? LoggerColorBehavior.Enabled : LoggerColorBehavior.Disabled;
-    }
 
     ValidateOptionsResult IValidateOptions<DviZeConsoleOptions<TTemplate>>.Validate(string name, DviZeConsoleOptions<TTemplate> options)
     {

@@ -51,7 +51,6 @@ public static class LoggingBuilderExtensions
 
         loggingBuilder.AddConfiguration();
 
-        loggingBuilder.Services.TryAddEnumerable(ServiceDescriptor.Singleton<IPostConfigureOptions<DviZeConsoleOptions<TTemplate>>, DviZeConsoleOptions<TTemplate>>());
         loggingBuilder.Services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<DviZeConsoleOptions<TTemplate>>, DviZeConsoleOptions<TTemplate>>());
 
         var optionsBuilder = loggingBuilder.Services.AddOptions<DviZeConsoleOptions<TTemplate>>(name)
