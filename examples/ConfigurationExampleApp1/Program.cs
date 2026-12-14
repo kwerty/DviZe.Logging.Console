@@ -17,15 +17,20 @@ public class Program
 
         var builder = Host.CreateApplicationBuilder(args);
 
-        // The included appsettings.json is for example purposes only, and isn't representative of what you'd
-        // normally do. It spreads its settings across multiple sections to show the order they're read in. A real
-        // app with one console would usually just set everything in Logging:Console:DviZeConsole.
+        // DviZeConsole derives from ConsoleFormatter, the same as .NET's built-in formatters (SimpleConsoleFormatter,
+        // JsonConsoleFormatter and SystemdConsoleFormatter).
 
-        // Configuration is pulled from Logging:Console:FormatterOptions, Logging:Console:DviZeConsole
-        // and Logging:Console:DviZeConsole:{name}, in that order, overwriting as it goes.
+        // It can be configured in appsettings.json like any other formatter:
+        // - Logging:Console:FormatterName selects the formatter.
+        // - Logging:Console:FormatterOptions is the configuration shared by all formatters.
 
-        // Logging:Console:FormatterName picks the console that writes (Compact or Detailed).
-        // It also lets you pick Microsoft's built-in Simple or Json, which read only FormatterOptions.
+        // Just for DviZeConsole:
+        // - Logging:Console:DviZeConsole is shared by all consoles.
+        // - Logging:Console:DviZeConsole:{name} for a named console.
+
+        // The included appsettings.json is not representative of a real config!
+        // It puts settings in multiple sections for demonstration purposes only.
+        // A typical app using only the default DviZeConsole would just put everything in Logging:Console:DviZeConsole.
 
         // While the app runs, edit appsettings.json to see changes reflected in real time.
         // Note, the app prints the path of the appsettings.json it reads, typically in the build output folder.
