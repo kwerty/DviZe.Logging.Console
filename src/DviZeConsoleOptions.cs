@@ -10,6 +10,10 @@ namespace Kwerty.DviZe.Logging.Console;
 
 public abstract class DviZeConsoleOptions
 {
+    private protected DviZeConsoleOptions()
+    {
+    }
+
     public bool LoggerCategoriesAreUnbounded { get; set; }
 
     public bool IncludeScopes { get; set; } = true;
