@@ -4,7 +4,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using System;
 using System.Runtime.InteropServices;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace ConfigurationExampleApp1;
@@ -13,8 +12,6 @@ public class Program
 {
     public static async Task Main(string[] args)
     {
-        Console.OutputEncoding = Encoding.UTF8;
-
         var builder = Host.CreateApplicationBuilder(args);
 
         // DviZeConsole derives from ConsoleFormatter, the same as .NET's built-in formatters (SimpleConsoleFormatter,

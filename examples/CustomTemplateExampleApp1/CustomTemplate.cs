@@ -41,7 +41,7 @@ public class CustomTemplate : DviZeConsoleTemplate, IDefaultTemplate // Implemen
         if (timestampField.HasValue(in logEntry))
         {
             timestampField.Write(in logEntry, writingContext);
-            writingContext.Write(" ☻ ");
+            writingContext.Write(" » ");
         }
 
         painter.Write(in logEntry, writingContext);

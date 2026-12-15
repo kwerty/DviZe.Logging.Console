@@ -5,7 +5,6 @@ using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace BasicUsageExampleApp1;
@@ -14,8 +13,6 @@ public class Program
 {
     public static async Task Main(string[] args)
     {
-        Console.OutputEncoding = Encoding.UTF8;
-
         var builder = Host.CreateApplicationBuilder(args);
 
         builder.Logging

@@ -34,7 +34,7 @@ public sealed class DefaultScopeBlock : DviZeConsoleTemplate, IScopeComponent
 
     static void WriteItem(object item, DviZeConsoleTemplateWritingContext writingContext)
     {
-        writingContext.Write("╰──► ");
+        writingContext.Write("└─ ");
         writingContext.Write(item.ToString());
         writingContext.WriteLine();
     }
