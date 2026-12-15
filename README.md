@@ -1,6 +1,10 @@
 # DviZeConsole
 
-A custom `ConsoleFormatter` for the .NET `ConsoleLoggerProvider`, unlocking extensive customization without sacrificing hot-path performance.
+A custom `ConsoleFormatter` for the .NET `ConsoleLoggerProvider`, unlocking extensive customization without sacrificing hot-path performance. Targets .NET 10. Written in C#.
+
+![DviZeConsole in Windows Terminal](docs/DviZeConsole.webp)
+
+## Features
 
 📐 Templates let you decide which fields get written to the console, and how they're written.
 
@@ -12,7 +16,7 @@ A custom `ConsoleFormatter` for the .NET `ConsoleLoggerProvider`, unlocking exte
 
 ⚡ Built for the hot path, goes to great lengths to keep allocations to the absolute minimum.
 
-Targets .NET 10. Written in C#.
+## Usage
 
 ```csharp
 // Installing DviZeConsole with a custom template.
@@ -81,4 +85,12 @@ public class YourCustomComposer : DviZeConsoleComposer, IDviZeConsoleComposer<ID
 }
 ```
 
-For more, browse the [examples](examples/) directory.
+## Examples
+
+- [BasicUsageExampleApp1](examples/BasicUsageExampleApp1/): entry-level concepts.
+- [StylesExampleApp1](examples/StylesExampleApp1/): style demo, from RGB colors to curly underlines.
+- [ConfigurationExampleApp1](examples/ConfigurationExampleApp1/): appsettings.json integration.
+- [CustomTemplateExampleApp1](examples/CustomTemplateExampleApp1/): writing your own template.
+- [CustomComposerExampleApp1](examples/CustomComposerExampleApp1/): writing your own composers.
+- [LogEntryStateExampleApp1](examples/LogEntryStateExampleApp1/): surfacing structured logging key/value pairs and log entry state.
+- [BufferingExampleApp1](examples/BufferingExampleApp1/): plays nicely with Microsoft's log buffering.
