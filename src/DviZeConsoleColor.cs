@@ -58,7 +58,7 @@ public readonly record struct DviZeConsoleColor
         return false;
     }
 
-    public static readonly DviZeConsoleColor Default = new("\e[39m\e[22m", "\e[49m");
+    public static readonly DviZeConsoleColor Default = new("\e[39m", "\e[49m");
 
     public static readonly DviZeConsoleColor Black = new("\e[30m", "\e[40m");
 
@@ -78,19 +78,19 @@ public readonly record struct DviZeConsoleColor
 
     public static readonly DviZeConsoleColor DarkGray = new("\e[90m", "\e[100m");
 
-    public static readonly DviZeConsoleColor Red = new("\e[1m\e[31m", "\e[101m");
+    public static readonly DviZeConsoleColor Red = new("\e[91m", "\e[101m");
 
-    public static readonly DviZeConsoleColor Green = new("\e[1m\e[32m", "\e[102m");
+    public static readonly DviZeConsoleColor Green = new("\e[92m", "\e[102m");
 
-    public static readonly DviZeConsoleColor Yellow = new("\e[1m\e[33m", "\e[103m");
+    public static readonly DviZeConsoleColor Yellow = new("\e[93m", "\e[103m");
 
-    public static readonly DviZeConsoleColor Blue = new("\e[1m\e[34m", "\e[104m");
+    public static readonly DviZeConsoleColor Blue = new("\e[94m", "\e[104m");
 
-    public static readonly DviZeConsoleColor Magenta = new("\e[1m\e[35m", "\e[105m");
+    public static readonly DviZeConsoleColor Magenta = new("\e[95m", "\e[105m");
 
-    public static readonly DviZeConsoleColor Cyan = new("\e[1m\e[36m", "\e[106m");
+    public static readonly DviZeConsoleColor Cyan = new("\e[96m", "\e[106m");
 
-    public static readonly DviZeConsoleColor White = new("\e[1m\e[37m", "\e[107m");
+    public static readonly DviZeConsoleColor White = new("\e[97m", "\e[107m");
 
     sealed class Converter : TypeConverter
     {
