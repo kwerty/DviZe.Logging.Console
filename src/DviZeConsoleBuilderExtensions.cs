@@ -1,5 +1,6 @@
 using Kwerty.DviZe.Logging.Console.Composers;
 using Kwerty.DviZe.Logging.Console.Templates;
+using Microsoft.Extensions.Logging;
 
 namespace Kwerty.DviZe.Logging.Console;
 
@@ -21,5 +22,8 @@ public static class DviZeConsoleBuilderExtensions
 
         public DviZeConsoleBuilder<TTemplate> UseStyleForClass(string className, DviZeConsoleStyle style)
             => builder.AddComposer(() => new StyleComposer<TTemplate>(style, FilteringCriteria.FilterByClassName(className)));
+
+        public DviZeConsoleBuilder<TTemplate> UseStyleForEventId(EventId eventId, DviZeConsoleStyle style)
+            => builder.AddComposer(() => new StyleComposer<TTemplate>(style, FilteringCriteria.FilterByEventId(eventId)));
     }
 }

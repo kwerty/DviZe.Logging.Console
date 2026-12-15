@@ -64,6 +64,14 @@ public abstract class FilteredComposerBase<TTemplate>
             }
         }
 
+        if (filteringCriteria.EventId.HasValue)
+        {
+            if (logEntry.EventId != filteringCriteria.EventId.Value)
+            {
+                return;
+            }
+        }
+
         ComposeCore(in logEntry, template);
     }
 

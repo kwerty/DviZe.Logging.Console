@@ -1,4 +1,5 @@
-﻿using Roslyn.Utilities;
+﻿using Microsoft.Extensions.Logging;
+using Roslyn.Utilities;
 using System;
 
 namespace Kwerty.DviZe.Logging.Console.Composers;
@@ -17,6 +18,8 @@ public sealed class FilteringCriteria
 
     public string ClassName { get; private init; }
 
+    public EventId? EventId { get; private init; }
+
     public static FilteringCriteria FilterByCategory(string category)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(category, nameof(category));
@@ -33,6 +36,11 @@ public sealed class FilteringCriteria
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(className, nameof(className));
         return new FilteringCriteria { ClassName = className };
+    }
+
+    public static FilteringCriteria FilterByEventId(EventId eventId)
+    {
+        return new FilteringCriteria { EventId = eventId };
     }
 
     public static readonly FilteringCriteria None = new();
