@@ -8,7 +8,7 @@ A custom `ConsoleFormatter` for the .NET `ConsoleLoggerProvider`, unlocking exte
 
 ✂️ Built-in `StripNamespaceComposer` lets you strip namespaces down to what matters, eg.. `Kwerty.DviZe.Win.Hooks` becomes `Win.Hooks`.
 
-🎨 Built-in `ColorComposer` lets you customize colors by category, namespace, etc..
+🎨 Built-in `StyleComposer` lets you customize colors and other styles by category, namespace, etc..
 
 ⚡ Built for the hot path, goes to great lengths to keep allocations to the absolute minimum.
 
@@ -22,15 +22,15 @@ loggingBuilder.AddDviZeConsole<YourCustomTemplate>(consoleBuilder =>
     consoleBuilder
         .AddComposer<YourCustomComposer>()
         .StripNamespace("Kwerty.DviZe")
-        .UseForegroundColorForNamespace("Microsoft", DviZeConsoleColor.Cyan)
-        .ConfigureDefaultColors(new Dictionary<LogLevel, DviZeConsoleColorPair>()
+        .UseStyleForNamespace("Microsoft", new DviZeConsoleStyle { ForegroundColor = DviZeConsoleColor.Cyan })
+        .ConfigureDefaultStyles(new Dictionary<LogLevel, DviZeConsoleStyle>()
         {
-            [LogLevel.Trace] = new(DviZeConsoleColor.White, DviZeConsoleColor.Default),
-            [LogLevel.Debug] = new(DviZeConsoleColor.White, DviZeConsoleColor.Default),
-            [LogLevel.Information] = new(DviZeConsoleColor.White, DviZeConsoleColor.Default),
-            [LogLevel.Warning] = new(DviZeConsoleColor.Black, DviZeConsoleColor.DarkYellow),
-            [LogLevel.Error] = new(DviZeConsoleColor.White, DviZeConsoleColor.DarkRed),
-            [LogLevel.Critical] = new(DviZeConsoleColor.White, DviZeConsoleColor.DarkRed),
+            [LogLevel.Trace] = new() { ForegroundColor = DviZeConsoleColor.White },
+            [LogLevel.Debug] = new() { ForegroundColor = DviZeConsoleColor.White },
+            [LogLevel.Information] = new() { ForegroundColor = DviZeConsoleColor.White },
+            [LogLevel.Warning] = new() { ForegroundColor = DviZeConsoleColor.Black, BackgroundColor = DviZeConsoleColor.DarkYellow },
+            [LogLevel.Error] = new() { ForegroundColor = DviZeConsoleColor.White, BackgroundColor = DviZeConsoleColor.DarkRed },
+            [LogLevel.Critical] = new() { ForegroundColor = DviZeConsoleColor.White, BackgroundColor = DviZeConsoleColor.DarkRed },
         });
 });
 
@@ -38,7 +38,7 @@ loggingBuilder.AddDviZeConsole<YourCustomTemplate>(consoleBuilder =>
 // Implements IDefaultTemplate for compatibility with built-in composers.
 public class YourCustomTemplate : DviZeConsoleTemplate, IDefaultTemplate
 {
-    readonly DefaultPainter painter = new();
+    readonly DefaultAnsiStyle ansiStyle = new();
     readonly DefaultTimestampField timestampField = new();
     readonly DefaultMessageField messageField = new();
 
@@ -46,12 +46,12 @@ public class YourCustomTemplate : DviZeConsoleTemplate, IDefaultTemplate
     public override void Reset(DviZeConsoleOptions options)
     {
         base.Reset(options);
-        painter.Reset(options);
+        ansiStyle.Reset(options);
         timestampField.Reset(options);
         messageField.Reset(options);
     }
 
-    IPainter IDefaultTemplate.Painter => painter;
+    IStyleComponent IDefaultTemplate.Style => ansiStyle;
 
     ITimestampComponent IDefaultTemplate.Timestamp => timestampField;
 
@@ -59,7 +59,7 @@ public class YourCustomTemplate : DviZeConsoleTemplate, IDefaultTemplate
 
     public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleTemplateWritingContext writingContext)
     {
-        painter.Write(in logEntry, writingContext);
+        ansiStyle.Write(in logEntry, writingContext);
         timestampField.Write(in logEntry, writingContext);
         writingContext.Write(' ');
         messageField.Write(in logEntry, writingContext);
@@ -74,7 +74,7 @@ public class YourCustomComposer : DviZeConsoleComposer, IDviZeConsoleComposer<ID
         if (logEntry.State is YourCustomLogState customLogState
             && customLogState.ContainsSensitiveMaterial)
         {
-            template.Painter.BackgroundColor = DviZeConsoleColor.DarkGray;
+            template.Style.BackgroundColor = DviZeConsoleColor.DarkGray;
             template.Message.Value = "[Redacted]";
         }
     }

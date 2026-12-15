@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="src/DviZe.Logging.Console.csproj" />
+  <Project Path="../DviZe.Common/src/DviZe.Common.csproj" />
 </Solution>

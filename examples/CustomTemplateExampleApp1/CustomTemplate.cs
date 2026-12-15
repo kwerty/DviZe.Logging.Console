@@ -6,10 +6,10 @@ namespace CustomTemplateExampleApp1;
 
 public class CustomTemplate : DviZeConsoleTemplate, IDefaultTemplate // Implement IDefaultTemplate for compatibility with built-in composers.
 {
-    readonly DefaultPainter painter = new();
+    readonly DefaultAnsiStyle ansiStyle = new();
     readonly DefaultTimestampField timestampField = new();
     readonly DefaultLogLevelField logLevelField = new();
-    readonly PaintRemover paintRemover = new();
+    readonly AnsiStyle ansiReset = new();
     readonly DefaultMessageField messageField = new();
     readonly DefaultScopeBlock scopeBlock = new();
     readonly DefaultExceptionBlock exceptionBlock = new();
@@ -17,16 +17,16 @@ public class CustomTemplate : DviZeConsoleTemplate, IDefaultTemplate // Implemen
     public override void Reset(DviZeConsoleOptions options)
     {
         base.Reset(options);
-        painter.Reset(options);
+        ansiStyle.Reset(options);
         timestampField.Reset(options);
         logLevelField.Reset(options);
-        paintRemover.Reset(options);
+        ansiReset.Reset(options);
         messageField.Reset(options);
         scopeBlock.Reset(options);
         exceptionBlock.Reset(options);
     }
 
-    IPainter IDefaultTemplate.Painter => painter;
+    IStyleComponent IDefaultTemplate.Style => ansiStyle;
 
     ITimestampComponent IDefaultTemplate.Timestamp => timestampField;
 
@@ -44,11 +44,13 @@ public class CustomTemplate : DviZeConsoleTemplate, IDefaultTemplate // Implemen
             writingContext.Write(" » ");
         }
 
-        painter.Write(in logEntry, writingContext);
+        // Unlike DefaultTemplate, this one only styles the log level portion.
+        ansiStyle.Write(in logEntry, writingContext);
 
         logLevelField.Write(in logEntry, writingContext);
 
-        paintRemover.Write(in logEntry, writingContext);
+        // This removes the styling.
+        ansiReset.Write(in logEntry, writingContext);
 
         if (messageField.HasValue(in logEntry))
         {

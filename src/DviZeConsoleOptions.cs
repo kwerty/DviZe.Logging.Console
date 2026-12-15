@@ -40,29 +40,29 @@ public sealed class DviZeConsoleOptions : IValidateOptions<DviZeConsoleOptions>
 
     public string ExactWrapWorkaroundText { get; set; } = " ";
 
-    public IDictionary<LogLevel, DviZeConsoleColorPair> DefaultColors { get; } = new Dictionary<LogLevel, DviZeConsoleColorPair>
+    public IDictionary<LogLevel, DviZeConsoleStyle> DefaultStyles { get; } = new Dictionary<LogLevel, DviZeConsoleStyle>
     {
-        [LogLevel.Trace] = new(DviZeConsoleColor.Magenta, DviZeConsoleColor.Default),
-        [LogLevel.Debug] = new(DviZeConsoleColor.Magenta, DviZeConsoleColor.Default),
-        [LogLevel.Information] = new(DviZeConsoleColor.White, DviZeConsoleColor.Default),
-        [LogLevel.Warning] = new(DviZeConsoleColor.Yellow, DviZeConsoleColor.Default),
-        [LogLevel.Error] = new(DviZeConsoleColor.Red, DviZeConsoleColor.Default),
-        [LogLevel.Critical] = new(DviZeConsoleColor.Red, DviZeConsoleColor.Default),
+        [LogLevel.Trace] = new() { ForegroundColor = DviZeConsoleColor.Magenta },
+        [LogLevel.Debug] = new() { ForegroundColor = DviZeConsoleColor.Magenta },
+        [LogLevel.Information] = new() { ForegroundColor = DviZeConsoleColor.White },
+        [LogLevel.Warning] = new() { ForegroundColor = DviZeConsoleColor.Yellow },
+        [LogLevel.Error] = new() { ForegroundColor = DviZeConsoleColor.Red },
+        [LogLevel.Critical] = new() { ForegroundColor = DviZeConsoleColor.Red },
     };
 
     ValidateOptionsResult IValidateOptions<DviZeConsoleOptions>.Validate(string name, DviZeConsoleOptions options)
     {
         var errors = new List<string>();
 
-        if (options.DefaultColors.Count != 6)
+        if (options.DefaultStyles.Count != 6)
         {
-            errors.Add($"{nameof(DviZeConsoleOptions)}.{nameof(DefaultColors)} must contain entries for all six log levels.");
+            errors.Add($"{nameof(DviZeConsoleOptions)}.{nameof(DefaultStyles)} must contain entries for all six log levels.");
         }
         else
         {
-            if (options.DefaultColors.Keys.Any(logLevel => logLevel < LogLevel.Trace || logLevel >= LogLevel.None))
+            if (options.DefaultStyles.Keys.Any(logLevel => logLevel < LogLevel.Trace || logLevel >= LogLevel.None))
             {
-                errors.Add($"{nameof(DviZeConsoleOptions)}.{nameof(DefaultColors)} contains invalid entries.");
+                errors.Add($"{nameof(DviZeConsoleOptions)}.{nameof(DefaultStyles)} contains invalid entries.");
             }
         }
 

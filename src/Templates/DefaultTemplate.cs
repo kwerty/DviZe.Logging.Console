@@ -4,7 +4,7 @@ namespace Kwerty.DviZe.Logging.Console.Templates;
 
 public sealed class DefaultTemplate : DviZeConsoleTemplate, IDefaultTemplate
 {
-    readonly DefaultPainter painter = new();
+    readonly DefaultAnsiStyle ansiStyle = new();
     readonly DefaultTimestampField timestampField = new();
     readonly DefaultLogLevelField logLevelField = new();
     readonly DefaultCategoryField categoryField = new();
@@ -16,7 +16,7 @@ public sealed class DefaultTemplate : DviZeConsoleTemplate, IDefaultTemplate
     public override void Reset(DviZeConsoleOptions options)
     {
         base.Reset(options);
-        painter.Reset(options);
+        ansiStyle.Reset(options);
         timestampField.Reset(options);
         logLevelField.Reset(options);
         categoryField.Reset(options);
@@ -26,7 +26,7 @@ public sealed class DefaultTemplate : DviZeConsoleTemplate, IDefaultTemplate
         exceptionBlock.Reset(options);
     }
 
-    IPainter IDefaultTemplate.Painter => painter;
+    IStyleComponent IDefaultTemplate.Style => ansiStyle;
 
     ITimestampComponent IDefaultTemplate.Timestamp => timestampField;
 
@@ -44,7 +44,7 @@ public sealed class DefaultTemplate : DviZeConsoleTemplate, IDefaultTemplate
 
     public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleTemplateWritingContext writingContext)
     {
-        painter.Write(in logEntry, writingContext);
+        ansiStyle.Write(in logEntry, writingContext);
 
         if (timestampField.HasValue(in logEntry))
         {

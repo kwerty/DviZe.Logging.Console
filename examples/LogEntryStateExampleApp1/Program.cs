@@ -21,15 +21,15 @@ public class Program
             {
                 consoleBuilder
                     .AddComposer<CustomComposer>()
-                    .UseForegroundColorForNamespace("Microsoft", DviZeConsoleColor.Cyan)
-                    .ConfigureDefaultColors(new Dictionary<LogLevel, DviZeConsoleColorPair>()
+                    .UseStyleForNamespace("Microsoft", new DviZeConsoleStyle { ForegroundColor = DviZeConsoleColor.Cyan })
+                    .ConfigureDefaultStyles(new Dictionary<LogLevel, DviZeConsoleStyle>()
                     {
-                        [LogLevel.Trace] = new(DviZeConsoleColor.White, DviZeConsoleColor.Default),
-                        [LogLevel.Debug] = new(DviZeConsoleColor.White, DviZeConsoleColor.Default),
-                        [LogLevel.Information] = new(DviZeConsoleColor.White, DviZeConsoleColor.Default),
-                        [LogLevel.Warning] = new(DviZeConsoleColor.Black, DviZeConsoleColor.DarkYellow),
-                        [LogLevel.Error] = new(DviZeConsoleColor.White, DviZeConsoleColor.DarkRed),
-                        [LogLevel.Critical] = new(DviZeConsoleColor.White, DviZeConsoleColor.DarkRed),
+                        [LogLevel.Trace] = new() { ForegroundColor = DviZeConsoleColor.White },
+                        [LogLevel.Debug] = new() { ForegroundColor = DviZeConsoleColor.White },
+                        [LogLevel.Information] = new() { ForegroundColor = DviZeConsoleColor.White },
+                        [LogLevel.Warning] = new() { ForegroundColor = DviZeConsoleColor.Black, BackgroundColor = DviZeConsoleColor.DarkYellow },
+                        [LogLevel.Error] = new() { ForegroundColor = DviZeConsoleColor.White, BackgroundColor = DviZeConsoleColor.DarkRed },
+                        [LogLevel.Critical] = new() { ForegroundColor = DviZeConsoleColor.White, BackgroundColor = DviZeConsoleColor.DarkRed },
                     });
             });
 

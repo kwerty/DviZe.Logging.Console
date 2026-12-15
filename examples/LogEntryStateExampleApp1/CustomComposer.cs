@@ -34,7 +34,7 @@ public class CustomComposer : DviZeConsoleComposer, IDviZeConsoleComposer<IDefau
         if (logEntry.State is SensitiveLogState sensitiveLogState
             && sensitiveLogState.ContainsSensitiveMaterial)
         {
-            template.Painter.BackgroundColor = DviZeConsoleColor.DarkGray;
+            template.Style.BackgroundColor = DviZeConsoleColor.DarkGray;
             template.Message.Value = "[Redacted]";
         }
     }

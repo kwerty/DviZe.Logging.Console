@@ -17,7 +17,7 @@ public class ExampleBackgroundService(ILogger<ExampleBackgroundService> logger, 
         // Logs every 5 seconds, so a change to appsettings.json shows while the app runs.
         while (true)
         {
-            logger.LogWarning("This warning is colored by DefaultColors, unless ColorBehavior is Disabled.");
+            logger.LogWarning("This warning is styled by DefaultStyles, unless ColorBehavior is Disabled.");
 
             using (logger.BeginScope("Example scope."))
             {

@@ -33,25 +33,49 @@ internal sealed class DviZeConsoleConfigureOptions(ILoggerProviderConfiguration<
             options.UseExactWrapWorkaround = section.GetValue(nameof(options.UseExactWrapWorkaround), options.UseExactWrapWorkaround);
             options.ExactWrapWorkaroundText = section.GetValue(nameof(options.ExactWrapWorkaroundText), options.ExactWrapWorkaroundText);
 
-            foreach (var colorSection in section.GetSection(nameof(options.DefaultColors)).GetChildren())
+            foreach (var styleSection in section.GetSection(nameof(options.DefaultStyles)).GetChildren())
             {
-                var logLevel = Enum.Parse<LogLevel>(colorSection.Key, ignoreCase: true);
-                var colorPair = options.DefaultColors[logLevel];
+                var logLevel = Enum.Parse<LogLevel>(styleSection.Key, ignoreCase: true);
 
-                var foregroundColorName = colorSection[nameof(colorPair.ForegroundColor)];
-                if (!string.IsNullOrEmpty(foregroundColorName))
+                var style = new DviZeConsoleStyle
                 {
-                    colorPair = colorPair with { ForegroundColor = DviZeConsoleColor.Parse(foregroundColorName) };
-                }
+                    ForegroundColor = ParseColor(styleSection[nameof(DviZeConsoleStyle.ForegroundColor)]),
+                    BackgroundColor = ParseColor(styleSection[nameof(DviZeConsoleStyle.BackgroundColor)]),
+                    SwapForegroundAndBackgroundColors = ParseBool(styleSection[nameof(DviZeConsoleStyle.SwapForegroundAndBackgroundColors)]),
+                    Bold = ParseBool(styleSection[nameof(DviZeConsoleStyle.Bold)]),
+                    Dim = ParseBool(styleSection[nameof(DviZeConsoleStyle.Dim)]),
+                    Italic = ParseBool(styleSection[nameof(DviZeConsoleStyle.Italic)]),
+                    UnderlineStyle = ParseUnderlineStyle(styleSection[nameof(DviZeConsoleStyle.UnderlineStyle)]),
+                    UnderlineColor = ParseColor(styleSection[nameof(DviZeConsoleStyle.UnderlineColor)]),
+                    Strikethrough = ParseBool(styleSection[nameof(DviZeConsoleStyle.Strikethrough)]),
+                    Overline = ParseBool(styleSection[nameof(DviZeConsoleStyle.Overline)]),
+                    Blink = ParseBool(styleSection[nameof(DviZeConsoleStyle.Blink)]),
+                    Hidden = ParseBool(styleSection[nameof(DviZeConsoleStyle.Hidden)]),
+                };
 
-                var backgroundColorName = colorSection[nameof(colorPair.BackgroundColor)];
-                if (!string.IsNullOrEmpty(backgroundColorName))
-                {
-                    colorPair = colorPair with { BackgroundColor = DviZeConsoleColor.Parse(backgroundColorName) };
-                }
-
-                options.DefaultColors[logLevel] = colorPair;
+                options.DefaultStyles[logLevel] = DviZeConsoleStyle.Merge(options.DefaultStyles[logLevel], style);
             }
         }
+    }
+
+    static DviZeConsoleColor? ParseColor(string value)
+    {
+        return !string.IsNullOrEmpty(value)
+            ? DviZeConsoleColor.Parse(value)
+            : null;
+    }
+
+    static bool? ParseBool(string value)
+    {
+        return !string.IsNullOrEmpty(value)
+            ? bool.Parse(value)
+            : null;
+    }
+
+    static DviZeConsoleUnderlineStyle? ParseUnderlineStyle(string value)
+    {
+        return !string.IsNullOrEmpty(value)
+            ? Enum.Parse<DviZeConsoleUnderlineStyle>(value, ignoreCase: true)
+            : null;
     }
 }

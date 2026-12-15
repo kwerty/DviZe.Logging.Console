@@ -50,6 +50,9 @@ public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConso
         return this;
     }
 
+    /// <summary>
+    /// Specifies whether the console writes colors and other styles.
+    /// </summary>
     public DviZeConsoleBuilder<TTemplate> UseColorBehavior(LoggerColorBehavior colorBehavior)
     {
         optionsBuilder.Configure(options => options.ColorBehavior = colorBehavior);
@@ -85,30 +88,24 @@ public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConso
         return this;
     }
 
-    public DviZeConsoleBuilder<TTemplate> ConfigureDefaultColors(IReadOnlyDictionary<LogLevel, DviZeConsoleColorPair> colorMap)
+    public DviZeConsoleBuilder<TTemplate> ConfigureDefaultStyles(IReadOnlyDictionary<LogLevel, DviZeConsoleStyle> styleMap)
     {
-        ArgumentNullException.ThrowIfNull(colorMap, nameof(colorMap));
+        ArgumentNullException.ThrowIfNull(styleMap, nameof(styleMap));
 
-        foreach (var (logLevel, colorPair) in colorMap)
+        foreach (var (logLevel, style) in styleMap)
         {
-            ConfigureDefaultColors(logLevel, colorPair);
+            ConfigureDefaultStyle(logLevel, style);
         }
 
         return this;
     }
 
-    public DviZeConsoleBuilder<TTemplate> ConfigureDefaultColors(LogLevel logLevel, DviZeConsoleColorPair colorPair)
+    public DviZeConsoleBuilder<TTemplate> ConfigureDefaultStyle(LogLevel logLevel, DviZeConsoleStyle style)
     {
         ArgumentOutOfRangeException.ThrowIfEqual(logLevel, LogLevel.None, nameof(logLevel));
-        optionsBuilder.Configure(options => options.DefaultColors[logLevel] = DviZeConsoleColorPair.Merge(options.DefaultColors[logLevel], colorPair));
+        optionsBuilder.Configure(options => options.DefaultStyles[logLevel] = DviZeConsoleStyle.Merge(options.DefaultStyles[logLevel], style));
         return this;
     }
-
-    public DviZeConsoleBuilder<TTemplate> ConfigureDefaultForegroundColor(LogLevel logLevel, DviZeConsoleColor color)
-        => ConfigureDefaultColors(logLevel, new DviZeConsoleColorPair(color, default));
-
-    public DviZeConsoleBuilder<TTemplate> ConfigureDefaultBackgroundColor(LogLevel logLevel, DviZeConsoleColor color)
-        => ConfigureDefaultColors(logLevel, new DviZeConsoleColorPair(default, color));
 
     public DviZeConsoleBuilder<TTemplate> AddComposer<TComposer>() where TComposer : DviZeConsoleComposer, IDviZeConsoleComposer<TTemplate>, new()
         => AddComposer(() => new TComposer());

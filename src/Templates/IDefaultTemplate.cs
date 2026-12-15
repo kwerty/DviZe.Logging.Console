@@ -6,7 +6,7 @@ namespace Kwerty.DviZe.Logging.Console.Templates;
 
 public interface IDefaultTemplate : IDviZeConsoleTemplate
 {
-    private static readonly PainterPlaceholder painterPlaceholder = new();
+    private static readonly StylePlaceholder stylePlaceholder = new();
     private static readonly TimestampPlaceholder timestampPlaceholder = new();
     private static readonly LogLevelPlaceholder logLevelPlaceholder = new();
     private static readonly CategoryPlaceholder categoryPlaceholder = new();
@@ -15,7 +15,7 @@ public interface IDefaultTemplate : IDviZeConsoleTemplate
     private static readonly ScopePlaceholder scopePlaceholder = new();
     private static readonly ExceptionPlaceholder exceptionPlaceholder = new();
 
-    IPainter Painter => painterPlaceholder;
+    IStyleComponent Style => stylePlaceholder;
 
     ITimestampComponent Timestamp => timestampPlaceholder;
 
@@ -31,13 +31,31 @@ public interface IDefaultTemplate : IDviZeConsoleTemplate
 
     IExceptionComponent Exception => exceptionPlaceholder;
 
-    sealed class PainterPlaceholder : IPainter
+    sealed class StylePlaceholder : IStyleComponent
     {
-        public DviZeConsoleColorPair Colors { set => _ = value; }
-
         public DviZeConsoleColor ForegroundColor { set => _ = value; }
 
         public DviZeConsoleColor BackgroundColor { set => _ = value; }
+
+        public bool SwapForegroundAndBackgroundColors { set => _ = value; }
+
+        public bool Bold { set => _ = value; }
+
+        public bool Dim { set => _ = value; }
+
+        public bool Italic { set => _ = value; }
+
+        public DviZeConsoleUnderlineStyle UnderlineStyle { set => _ = value; }
+
+        public DviZeConsoleColor UnderlineColor { set => _ = value; }
+
+        public bool Strikethrough { set => _ = value; }
+
+        public bool Overline { set => _ = value; }
+
+        public bool Blink { set => _ = value; }
+
+        public bool Hidden { set => _ = value; }
     }
 
     sealed class TimestampPlaceholder : ITimestampComponent
