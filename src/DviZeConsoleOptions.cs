@@ -36,6 +36,10 @@ public sealed class DviZeConsoleOptions : IValidateOptions<DviZeConsoleOptions>
         }
     }
 
+    public bool UseExactWrapWorkaround { get; set; } = true;
+
+    public string ExactWrapWorkaroundText { get; set; } = " ";
+
     public IDictionary<LogLevel, DviZeConsoleColorPair> DefaultColors { get; } = new Dictionary<LogLevel, DviZeConsoleColorPair>
     {
         [LogLevel.Trace] = new(DviZeConsoleColor.Magenta, DviZeConsoleColor.Default),

@@ -30,6 +30,8 @@ internal sealed class DviZeConsoleConfigureOptions(ILoggerProviderConfiguration<
             options.TimestampFormat = section.GetValue(nameof(options.TimestampFormat), options.TimestampFormat);
             options.UseUtcTimestamp = section.GetValue(nameof(options.UseUtcTimestamp), options.UseUtcTimestamp);
             options.ColorBehavior = section.GetValue(nameof(options.ColorBehavior), options.ColorBehavior);
+            options.UseExactWrapWorkaround = section.GetValue(nameof(options.UseExactWrapWorkaround), options.UseExactWrapWorkaround);
+            options.ExactWrapWorkaroundText = section.GetValue(nameof(options.ExactWrapWorkaroundText), options.ExactWrapWorkaroundText);
 
             foreach (var colorSection in section.GetSection(nameof(options.DefaultColors)).GetChildren())
             {

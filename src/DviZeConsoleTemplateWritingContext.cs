@@ -49,11 +49,11 @@ public sealed class DviZeConsoleTemplateWritingContext
                         textWriter.Write(DviZeConsoleColor.backgroundFillCode);
                     }
                 }
-                else if (pos == width)
+                else if (pos == width
+                    && options.UseExactWrapWorkaround
+                    && !string.IsNullOrEmpty(options.ExactWrapWorkaroundText))
                 {
-                    // Workaround for ANSI wrap ambiguity. Causes an additional empty line to
-                    // be printed if the line width matches the window width exactly.
-                    textWriter.Write('░');
+                    textWriter.Write(options.ExactWrapWorkaroundText);
                 }
             }
 

@@ -56,6 +56,35 @@ public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConso
         return this;
     }
 
+    /// <summary>
+    /// Works around the Windows conhost <see href="https://github.com/microsoft/terminal/issues/3088">exact wrap bug</see> by
+    /// writing a space after any line that exactly fills the console's width, which prevents lines from incorrectly merging
+    /// on a resize. It's on by default, though it isn't needed in Windows Terminal, the default terminal since Windows 11 22H2.
+    /// </summary>
+    public DviZeConsoleBuilder<TTemplate> UseExactWrapWorkaround(bool useExactWrapWorkaround)
+    {
+        optionsBuilder.Configure(options => options.UseExactWrapWorkaround = useExactWrapWorkaround);
+        return this;
+    }
+
+    /// <summary>
+    /// Works around the Windows conhost <see href="https://github.com/microsoft/terminal/issues/3088">exact wrap bug</see> by
+    /// writing the text after any line that exactly fills the console's width, which prevents lines from incorrectly merging
+    /// on a resize. It isn't needed in Windows Terminal, the default terminal since Windows 11 22H2.
+    /// </summary>
+    public DviZeConsoleBuilder<TTemplate> UseExactWrapWorkaround(string text)
+    {
+        ArgumentNullException.ThrowIfNull(text, nameof(text));
+
+        optionsBuilder.Configure(options =>
+        {
+            options.UseExactWrapWorkaround = true;
+            options.ExactWrapWorkaroundText = text;
+        });
+
+        return this;
+    }
+
     public DviZeConsoleBuilder<TTemplate> ConfigureDefaultColors(IReadOnlyDictionary<LogLevel, DviZeConsoleColorPair> colorMap)
     {
         ArgumentNullException.ThrowIfNull(colorMap, nameof(colorMap));
