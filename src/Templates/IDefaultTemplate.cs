@@ -31,7 +31,7 @@ public interface IDefaultTemplate : IDviZeConsoleTemplate
 
     IExceptionComponent Exception => exceptionPlaceholder;
 
-    sealed class StylePlaceholder : IStyleComponent
+    private sealed class StylePlaceholder : IStyleComponent
     {
         public DviZeConsoleColor ForegroundColor { set => _ = value; }
 
@@ -58,34 +58,34 @@ public interface IDefaultTemplate : IDviZeConsoleTemplate
         public bool Hidden { set => _ = value; }
     }
 
-    sealed class TimestampPlaceholder : ITimestampComponent
+    private sealed class TimestampPlaceholder : ITimestampComponent
     {
         public DateTimeOffset? Value { set => _ = value; }
     }
 
-    sealed class LogLevelPlaceholder : ILogLevelComponent;
+    private sealed class LogLevelPlaceholder : ILogLevelComponent;
 
-    sealed class CategoryPlaceholder : ICategoryComponent
+    private sealed class CategoryPlaceholder : ICategoryComponent
     {
         public string Value { set => _ = value; }
     }
 
-    sealed class EventIdPlaceholder : IEventIdComponent
+    private sealed class EventIdPlaceholder : IEventIdComponent
     {
         public EventId? Value { set => _ = value; }
     }
 
-    sealed class MessagePlaceholder : IMessageComponent
+    private sealed class MessagePlaceholder : IMessageComponent
     {
         public string Value { set => _ = value; }
     }
 
-    sealed class ScopePlaceholder : IScopeComponent
+    private sealed class ScopePlaceholder : IScopeComponent
     {
         public void AddItem(string item) { }
     }
 
-    sealed class ExceptionPlaceholder : IExceptionComponent
+    private sealed class ExceptionPlaceholder : IExceptionComponent
     {
         public string Value { set => _ = value; }
     }
