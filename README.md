@@ -6,7 +6,7 @@ A custom `ConsoleFormatter` for the .NET `ConsoleLoggerProvider`, unlocking exte
 
 ## Features
 
-📐 Templates let you decide which fields get written to the console, and how they're written.
+📐 Templates are C# classes, assembled from built-in or custom components, that let you decide which fields get rendered, in which order, and how they are styled.
 
 🧩 Composers execute before the template is written, enabling per-entry customization, and surfacing information normally hidden away in log entry state (`TState`) and structured logging key/value pairs.
 
