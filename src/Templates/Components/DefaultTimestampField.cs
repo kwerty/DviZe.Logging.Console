@@ -31,7 +31,7 @@ public sealed class DefaultTimestampField : DviZeConsoleTemplate, ITimestampComp
         var effectiveValue = GetEffectiveValue(in logEntry);
         if (effectiveValue.HasValue)
         {
-            writingContext.Write(effectiveValue.Value.ToString(options.TimestampFormat));
+            writingContext.Write(effectiveValue.Value, options.TimestampFormat);
         }
     }
 

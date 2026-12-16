@@ -31,7 +31,7 @@ public sealed class DefaultEventIdField : DviZeConsoleTemplate, IEventIdComponen
         var effectiveValue = GetEffectiveValue(in logEntry);
         if (effectiveValue.HasValue)
         {
-            writingContext.Write(effectiveValue.Value.Id.ToString());
+            writingContext.Write(effectiveValue.Value.Id);
         }
     }
 

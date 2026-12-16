@@ -9,6 +9,7 @@ public sealed class DviZeConsoleTemplateWritingContext
     TextWriter textWriter;
     DviZeConsoleOptions options;
     int pos;
+    char[] formatBuffer = new char[32]; // Scratch space for formatting values.
 
     internal DviZeConsoleTemplateWritingContext()
     {
@@ -31,6 +32,17 @@ public sealed class DviZeConsoleTemplateWritingContext
     {
         textWriter.Write(value);
         pos += 1;
+    }
+
+    public void Write<T>(T value, string format = null, IFormatProvider provider = null) where T : ISpanFormattable
+    {
+        int length;
+        while (!value.TryFormat(formatBuffer, out length, format, provider))
+        {
+            formatBuffer = new char[formatBuffer.Length * 2]; // Doubles in size until the value fits.
+        }
+
+        Write(formatBuffer.AsSpan(0, length));
     }
 
     public void WriteLine()
