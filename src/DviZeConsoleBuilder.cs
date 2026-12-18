@@ -25,9 +25,9 @@ public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConso
     /// misbehaving loggers you should pass <see langword="true"/> to disable caching, at the cost of re-parsing the
     /// category every time.
     /// </summary>
-    public DviZeConsoleBuilder<TTemplate> LoggerCategoriesAreUnbounded(bool loggerCategoriesAreUnbounded)
+    public DviZeConsoleBuilder<TTemplate> LoggerCategoriesAreUnbounded(bool enabled)
     {
-        optionsBuilder.Configure(options => options.LoggerCategoriesAreUnbounded = loggerCategoriesAreUnbounded);
+        optionsBuilder.Configure(options => options.LoggerCategoriesAreUnbounded = enabled);
         return this;
     }
 
@@ -38,15 +38,15 @@ public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConso
         return this;
     }
 
-    public DviZeConsoleBuilder<TTemplate> UseUtcTimestamp(bool useUtcTimestamp)
+    public DviZeConsoleBuilder<TTemplate> UseUtcTimestamp(bool enabled)
     {
-        optionsBuilder.Configure(options => options.UseUtcTimestamp = useUtcTimestamp);
+        optionsBuilder.Configure(options => options.UseUtcTimestamp = enabled);
         return this;
     }
 
-    public DviZeConsoleBuilder<TTemplate> IncludeScopes(bool includeScopes)
+    public DviZeConsoleBuilder<TTemplate> IncludeScopes(bool enabled)
     {
-        optionsBuilder.Configure(options => options.IncludeScopes = includeScopes);
+        optionsBuilder.Configure(options => options.IncludeScopes = enabled);
         return this;
     }
 
@@ -64,9 +64,9 @@ public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConso
     /// writing a space after any line that exactly fills the console's width, which prevents lines from incorrectly merging
     /// on a resize. It's on by default, though it isn't needed in Windows Terminal, the default terminal since Windows 11 22H2.
     /// </summary>
-    public DviZeConsoleBuilder<TTemplate> UseExactWrapWorkaround(bool useExactWrapWorkaround)
+    public DviZeConsoleBuilder<TTemplate> UseExactWrapWorkaround(bool enabled)
     {
-        optionsBuilder.Configure(options => options.UseExactWrapWorkaround = useExactWrapWorkaround);
+        optionsBuilder.Configure(options => options.UseExactWrapWorkaround = enabled);
         return this;
     }
 
