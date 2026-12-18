@@ -35,7 +35,7 @@ public sealed class DefaultScopeBlock : DviZeConsoleTemplate, IScopeComponent
     static void WriteItem(object item, DviZeConsoleTemplateWritingContext writingContext)
     {
         writingContext.Write("└─ ");
-        writingContext.Write(item.ToString());
+        writingContext.Write(item?.ToString() ?? "(null)"); // Microsoft's logging tolerates null scopes.
         writingContext.WriteLine();
     }
 }
