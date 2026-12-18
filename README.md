@@ -6,9 +6,9 @@ A custom `ConsoleFormatter` for the .NET `ConsoleLoggerProvider`, unlocking exte
 
 ## Features
 
-📐 Templates are C# classes, assembled from built-in or custom components. They specify which fields to pull from each log entry, in which order, and how they are styled.
+📐 Templates are C# classes, assembled from built-in or custom components. They let you decide which fields get written, in which order, and how they are styled.
 
-🧩 Composers run before each log entry is written. They can modify the template's fields and styles, and surface information normally hidden away in log entry state (`TState`) and structured logging key/value pairs.
+🧩 Composers run before each log entry is written. They can change the field values and styles of the log entry's template, and surface information normally hidden away in log entry state (`TState`) and structured logging key/value pairs.
 
 ✂️ Built-in `StripNamespaceComposer` lets you strip namespaces down to what matters, eg.. `Kwerty.DviZe.Win.Hooks` becomes `Win.Hooks`.
 
