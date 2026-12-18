@@ -27,17 +27,15 @@ public sealed class DefaultExceptionBlock : DviZeConsoleTemplate, IExceptionComp
         }
     }
 
-    public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleTemplateWritingContext writingContext)
+    public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
         var effectiveValue = GetEffectiveValue(in logEntry);
         if (effectiveValue != null)
         {
-            writingContext.WriteLine();
-
             foreach (var line in effectiveValue.AsSpan().EnumerateLines())
             {
-                writingContext.Write("│ ");
-                writingContext.WriteLine(line);
+                writer.Write("│ ");
+                writer.WriteLine(line);
             }
         }
     }

@@ -6,6 +6,12 @@ public readonly record struct DviZeConsoleStyle
 
     public DviZeConsoleColor? BackgroundColor { get; init; }
 
+    /// <summary>
+    /// Whether the background extends to the end of the line.
+    /// </summary>
+    /// <remarks>When set, this property takes precedence over <see cref="DviZeConsoleOptions.ExtendBackgroundColorToEndOfLine"/>.</remarks>
+    public bool? ExtendBackgroundColorToEndOfLine { get; init; }
+
     public bool? SwapForegroundAndBackgroundColors { get; init; }
 
     public bool? Bold { get; init; }
@@ -32,6 +38,7 @@ public readonly record struct DviZeConsoleStyle
         {
             ForegroundColor = style2.ForegroundColor ?? style1.ForegroundColor,
             BackgroundColor = style2.BackgroundColor ?? style1.BackgroundColor,
+            ExtendBackgroundColorToEndOfLine = style2.ExtendBackgroundColorToEndOfLine ?? style1.ExtendBackgroundColorToEndOfLine,
             SwapForegroundAndBackgroundColors = style2.SwapForegroundAndBackgroundColors ?? style1.SwapForegroundAndBackgroundColors,
             Bold = style2.Bold ?? style1.Bold,
             Dim = style2.Dim ?? style1.Dim,

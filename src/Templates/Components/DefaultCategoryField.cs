@@ -24,12 +24,12 @@ public sealed class DefaultCategoryField : DviZeConsoleTemplate, ICategoryCompon
     public bool HasValue<TState>(in DviZeConsoleLogEntry<TState> logEntry)
         => GetEffectiveValue(in logEntry) != null;
 
-    public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleTemplateWritingContext writingContext)
+    public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
         var effectiveValue = GetEffectiveValue(in logEntry);
         if (effectiveValue != null)
         {
-            writingContext.Write(effectiveValue);
+            writer.Write(effectiveValue);
         }
     }
 

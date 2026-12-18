@@ -26,12 +26,12 @@ public sealed class DefaultTimestampField : DviZeConsoleTemplate, ITimestampComp
     public bool HasValue<TState>(in DviZeConsoleLogEntry<TState> logEntry)
         => GetEffectiveValue(in logEntry) != null;
 
-    public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleTemplateWritingContext writingContext)
+    public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
         var effectiveValue = GetEffectiveValue(in logEntry);
         if (effectiveValue.HasValue)
         {
-            writingContext.Write(effectiveValue.Value, options.TimestampFormat);
+            writer.Write(effectiveValue.Value, options.TimestampFormat);
         }
     }
 

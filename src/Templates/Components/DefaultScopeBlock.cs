@@ -17,25 +17,22 @@ public sealed class DefaultScopeBlock : DviZeConsoleTemplate, IScopeComponent
         items.Clear();
     }
 
-    public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleTemplateWritingContext writingContext)
+    public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
-        writingContext.WriteLine();
-
         foreach (var item in items)
         {
-            WriteItem(item, writingContext);
+            WriteItem(item, writer);
         }
 
         if (options.IncludeScopes)
         {
-            logEntry.ForEachScope(WriteItem, writingContext);
+            logEntry.ForEachScope(WriteItem, writer);
         }
     }
 
-    static void WriteItem(object item, DviZeConsoleTemplateWritingContext writingContext)
+    static void WriteItem(object item, DviZeConsoleWriter writer)
     {
-        writingContext.Write("└─ ");
-        writingContext.Write(item?.ToString() ?? "(null)"); // Microsoft's logging tolerates null scopes.
-        writingContext.WriteLine();
+        writer.Write("└─ ");
+        writer.WriteLine(item?.ToString() ?? "(null)"); // Microsoft's logging tolerates null scopes.
     }
 }

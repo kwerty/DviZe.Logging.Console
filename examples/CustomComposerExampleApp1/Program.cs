@@ -33,6 +33,7 @@ public class Program
                     // It matches the log entry's category, not the rewritten text, so **MS** still shows in cyan.
                     .UseStyleForNamespace("Microsoft", new DviZeConsoleStyle { ForegroundColor = DviZeConsoleColor.Cyan })
 
+                    .ExtendBackgroundColorToEndOfLine(true)
                     .ConfigureDefaultStyles(new Dictionary<LogLevel, DviZeConsoleStyle>()
                     {
                         [LogLevel.Trace] = new() { ForegroundColor = DviZeConsoleColor.White },

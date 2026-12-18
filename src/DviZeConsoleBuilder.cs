@@ -60,31 +60,11 @@ public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConso
     }
 
     /// <summary>
-    /// Works around the Windows conhost <see href="https://github.com/microsoft/terminal/issues/3088">exact wrap bug</see> by
-    /// writing a space after any line that exactly fills the console's width, which prevents lines from incorrectly merging
-    /// on a resize. It's on by default, though it isn't needed in Windows Terminal, the default terminal since Windows 11 22H2.
+    /// Specifies whether backgrounds extend to the end of the line.
     /// </summary>
-    public DviZeConsoleBuilder<TTemplate> UseExactWrapWorkaround(bool enabled)
+    public DviZeConsoleBuilder<TTemplate> ExtendBackgroundColorToEndOfLine(bool enabled)
     {
-        optionsBuilder.Configure(options => options.UseExactWrapWorkaround = enabled);
-        return this;
-    }
-
-    /// <summary>
-    /// Works around the Windows conhost <see href="https://github.com/microsoft/terminal/issues/3088">exact wrap bug</see> by
-    /// writing the text after any line that exactly fills the console's width, which prevents lines from incorrectly merging
-    /// on a resize. It isn't needed in Windows Terminal, the default terminal since Windows 11 22H2.
-    /// </summary>
-    public DviZeConsoleBuilder<TTemplate> UseExactWrapWorkaround(string text)
-    {
-        ArgumentNullException.ThrowIfNull(text, nameof(text));
-
-        optionsBuilder.Configure(options =>
-        {
-            options.UseExactWrapWorkaround = true;
-            options.ExactWrapWorkaroundText = text;
-        });
-
+        optionsBuilder.Configure(options => options.ExtendBackgroundColorToEndOfLine = enabled);
         return this;
     }
 

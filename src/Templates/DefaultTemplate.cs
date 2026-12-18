@@ -42,39 +42,43 @@ public sealed class DefaultTemplate : DviZeConsoleTemplate, IDefaultTemplate
 
     IExceptionComponent IDefaultTemplate.Exception => exceptionBlock;
 
-    public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleTemplateWritingContext writingContext)
+    public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
-        ansiStyle.Write(in logEntry, writingContext);
+        ansiStyle.Write(in logEntry, writer);
 
         if (timestampField.HasValue(in logEntry))
         {
-            timestampField.Write(in logEntry, writingContext);
-            writingContext.Write(' ');
+            timestampField.Write(in logEntry, writer);
+            writer.Write(' ');
         }
 
-        logLevelField.Write(in logEntry, writingContext);
-        writingContext.Write(' ');
+        logLevelField.Write(in logEntry, writer);
+        writer.Write(' ');
 
         if (categoryField.HasValue(in logEntry))
         {
-            categoryField.Write(in logEntry, writingContext);
+            categoryField.Write(in logEntry, writer);
         }
 
         if (eventIdField.HasValue(in logEntry))
         {
-            writingContext.Write('[');
-            eventIdField.Write(in logEntry, writingContext);
-            writingContext.Write(']');
+            writer.Write('[');
+            eventIdField.Write(in logEntry, writer);
+            writer.Write(']');
         }
 
         if (messageField.HasValue(in logEntry))
         {
-            writingContext.Write(' ');
-            messageField.Write(in logEntry, writingContext);
+            writer.Write(' ');
+            messageField.Write(in logEntry, writer);
         }
 
-        scopeBlock.Write(in logEntry, writingContext);
+        writer.NextBlock();
+        ansiStyle.Write(in logEntry, writer);
+        scopeBlock.Write(in logEntry, writer);
 
-        exceptionBlock.Write(in logEntry, writingContext);
+        writer.NextBlock();
+        ansiStyle.Write(in logEntry, writer);
+        exceptionBlock.Write(in logEntry, writer);
     }
 }

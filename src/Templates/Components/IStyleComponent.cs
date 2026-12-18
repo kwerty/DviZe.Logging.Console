@@ -6,6 +6,8 @@ public interface IStyleComponent : IDviZeConsoleTemplate
 
     DviZeConsoleColor BackgroundColor { set; }
 
+    bool ExtendBackgroundColorToEndOfLine { set; }
+
     bool SwapForegroundAndBackgroundColors { set; }
 
     bool Bold { set; }

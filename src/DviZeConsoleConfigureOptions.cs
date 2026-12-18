@@ -30,8 +30,7 @@ internal sealed class DviZeConsoleConfigureOptions(ILoggerProviderConfiguration<
             options.TimestampFormat = section.GetValue(nameof(options.TimestampFormat), options.TimestampFormat);
             options.UseUtcTimestamp = section.GetValue(nameof(options.UseUtcTimestamp), options.UseUtcTimestamp);
             options.ColorBehavior = section.GetValue(nameof(options.ColorBehavior), options.ColorBehavior);
-            options.UseExactWrapWorkaround = section.GetValue(nameof(options.UseExactWrapWorkaround), options.UseExactWrapWorkaround);
-            options.ExactWrapWorkaroundText = section.GetValue(nameof(options.ExactWrapWorkaroundText), options.ExactWrapWorkaroundText);
+            options.ExtendBackgroundColorToEndOfLine = section.GetValue(nameof(options.ExtendBackgroundColorToEndOfLine), options.ExtendBackgroundColorToEndOfLine);
 
             foreach (var styleSection in section.GetSection(nameof(options.DefaultStyles)).GetChildren())
             {
@@ -41,6 +40,7 @@ internal sealed class DviZeConsoleConfigureOptions(ILoggerProviderConfiguration<
                 {
                     ForegroundColor = ParseColor(styleSection[nameof(DviZeConsoleStyle.ForegroundColor)]),
                     BackgroundColor = ParseColor(styleSection[nameof(DviZeConsoleStyle.BackgroundColor)]),
+                    ExtendBackgroundColorToEndOfLine = ParseBool(styleSection[nameof(DviZeConsoleStyle.ExtendBackgroundColorToEndOfLine)]),
                     SwapForegroundAndBackgroundColors = ParseBool(styleSection[nameof(DviZeConsoleStyle.SwapForegroundAndBackgroundColors)]),
                     Bold = ParseBool(styleSection[nameof(DviZeConsoleStyle.Bold)]),
                     Dim = ParseBool(styleSection[nameof(DviZeConsoleStyle.Dim)]),

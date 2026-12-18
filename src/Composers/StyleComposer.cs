@@ -27,6 +27,11 @@ public sealed class StyleComposer<TTemplate>
             template.Style.BackgroundColor = style.BackgroundColor.Value;
         }
 
+        if (style.ExtendBackgroundColorToEndOfLine.HasValue)
+        {
+            template.Style.ExtendBackgroundColorToEndOfLine = style.ExtendBackgroundColorToEndOfLine.Value;
+        }
+
         if (style.SwapForegroundAndBackgroundColors.HasValue)
         {
             template.Style.SwapForegroundAndBackgroundColors = style.SwapForegroundAndBackgroundColors.Value;

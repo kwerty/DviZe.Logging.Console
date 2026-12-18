@@ -27,6 +27,7 @@ loggingBuilder.AddDviZeConsole<YourCustomTemplate>(consoleBuilder =>
         .AddComposer<YourCustomComposer>()
         .StripNamespace("Kwerty.DviZe")
         .UseStyleForNamespace("Microsoft", new DviZeConsoleStyle { ForegroundColor = DviZeConsoleColor.Cyan })
+        .ExtendBackgroundColorToEndOfLine(true)
         .ConfigureDefaultStyles(new Dictionary<LogLevel, DviZeConsoleStyle>()
         {
             [LogLevel.Trace] = new() { ForegroundColor = DviZeConsoleColor.White },
@@ -61,12 +62,12 @@ public class YourCustomTemplate : DviZeConsoleTemplate, IDefaultTemplate
 
     IMessageComponent IDefaultTemplate.Message => messageField;
 
-    public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleTemplateWritingContext writingContext)
+    public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
-        ansiStyle.Write(in logEntry, writingContext);
-        timestampField.Write(in logEntry, writingContext);
-        writingContext.Write(' ');
-        messageField.Write(in logEntry, writingContext);
+        ansiStyle.Write(in logEntry, writer);
+        timestampField.Write(in logEntry, writer);
+        writer.Write(' ');
+        messageField.Write(in logEntry, writer);
     }
 }
 

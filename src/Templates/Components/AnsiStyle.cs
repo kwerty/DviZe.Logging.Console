@@ -1,5 +1,3 @@
-using Microsoft.Extensions.Logging.Console;
-
 namespace Kwerty.DviZe.Logging.Console.Templates.Components;
 
 public class AnsiStyle(DviZeConsoleStyle initial = default) : DviZeConsoleTemplate, IStyleComponent
@@ -20,6 +18,11 @@ public class AnsiStyle(DviZeConsoleStyle initial = default) : DviZeConsoleTempla
     DviZeConsoleColor IStyleComponent.BackgroundColor
     {
         set => style = style with { BackgroundColor = value };
+    }
+
+    bool IStyleComponent.ExtendBackgroundColorToEndOfLine
+    {
+        set => style = style with { ExtendBackgroundColorToEndOfLine = value };
     }
 
     bool IStyleComponent.SwapForegroundAndBackgroundColors
@@ -72,86 +75,8 @@ public class AnsiStyle(DviZeConsoleStyle initial = default) : DviZeConsoleTempla
         set => style = style with { Hidden = value };
     }
 
-    public sealed override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleTemplateWritingContext writingContext)
+    public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
-        if (options.EffectiveColorBehavior == LoggerColorBehavior.Enabled)
-        {
-            WriteCore(in logEntry, writingContext);
-        }
-    }
-
-    protected virtual void WriteCore<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleTemplateWritingContext writingContext)
-    {
-        writingContext.WriteAnsiCodes(DviZeConsoleColor.colorResetCode);
-
-        if (style.ForegroundColor.HasValue)
-        {
-            writingContext.WriteAnsiCodes(style.ForegroundColor.Value.foregroundCode);
-        }
-
-        if (style.BackgroundColor.HasValue)
-        {
-            writingContext.WriteAnsiCodes(style.BackgroundColor.Value.backgroundCode);
-        }
-
-        if (style.SwapForegroundAndBackgroundColors == true)
-        {
-            writingContext.WriteAnsiCodes("\e[7m");
-        }
-
-        if (style.Bold == true)
-        {
-            writingContext.WriteAnsiCodes("\e[1m");
-        }
-
-        if (style.Dim == true)
-        {
-            writingContext.WriteAnsiCodes("\e[2m");
-        }
-
-        if (style.Italic == true)
-        {
-            writingContext.WriteAnsiCodes("\e[3m");
-        }
-
-        var underlineCode = style.UnderlineStyle switch
-        {
-            DviZeConsoleUnderlineStyle.Single => "\e[4m",
-            DviZeConsoleUnderlineStyle.Double => "\e[21m",
-            DviZeConsoleUnderlineStyle.Curly => "\e[4:3m",
-            DviZeConsoleUnderlineStyle.Dotted => "\e[4:4m",
-            DviZeConsoleUnderlineStyle.Dashed => "\e[4:5m",
-            _ => null,
-        };
-
-        if (underlineCode != null)
-        {
-            writingContext.WriteAnsiCodes(underlineCode);
-        }
-
-        if (style.UnderlineColor.HasValue)
-        {
-            writingContext.WriteAnsiCodes(style.UnderlineColor.Value.underlineColorCode);
-        }
-
-        if (style.Strikethrough == true)
-        {
-            writingContext.WriteAnsiCodes("\e[9m");
-        }
-
-        if (style.Overline == true)
-        {
-            writingContext.WriteAnsiCodes("\e[53m");
-        }
-
-        if (style.Blink == true)
-        {
-            writingContext.WriteAnsiCodes("\e[5m");
-        }
-
-        if (style.Hidden == true)
-        {
-            writingContext.WriteAnsiCodes("\e[8m");
-        }
+        writer.SetStyle(in style);
     }
 }

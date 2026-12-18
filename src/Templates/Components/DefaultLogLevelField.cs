@@ -4,9 +4,9 @@ namespace Kwerty.DviZe.Logging.Console.Templates.Components;
 
 public sealed class DefaultLogLevelField : DviZeConsoleTemplate, ILogLevelComponent
 {
-    public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleTemplateWritingContext writingContext)
+    public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
-        writingContext.Write(logEntry.LogLevel switch
+        writer.Write(logEntry.LogLevel switch
         {
             LogLevel.Trace => "trce",
             LogLevel.Debug => "dbug",

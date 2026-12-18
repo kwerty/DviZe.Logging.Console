@@ -10,7 +10,7 @@ namespace Kwerty.DviZe.Logging.Console;
 public sealed class DviZeConsole<TTemplate> : ConsoleFormatter, IDisposable where TTemplate : DviZeConsoleTemplate, new()
 {
     [ThreadStatic] static TTemplate templateThreadStatic;
-    [ThreadStatic] static DviZeConsoleTemplateWritingContext templateWritingContextThreadStatic;
+    [ThreadStatic] static DviZeConsoleWriter writerThreadStatic;
     DviZeConsoleOptions options;
     readonly IDisposable optionsSubscription;
 
@@ -80,17 +80,12 @@ public sealed class DviZeConsole<TTemplate> : ConsoleFormatter, IDisposable wher
             composer.Compose(in dviZeLogEntry, template);
         }
 
-        var writingContext = templateWritingContextThreadStatic ??= new DviZeConsoleTemplateWritingContext();
-        writingContext.Reset(textWriter, options);
+        var writer = writerThreadStatic ??= new DviZeConsoleWriter();
+        writer.Reset(textWriter, options);
 
-        template.Write(in dviZeLogEntry, writingContext);
+        template.Write(in dviZeLogEntry, writer);
 
-        writingContext.WriteLine();
-
-        if (options.EffectiveColorBehavior == LoggerColorBehavior.Enabled)
-        {
-            writingContext.WriteAnsiCodes(DviZeConsoleColor.colorResetCode);
-        }
+        writer.NextBlock();
     }
 
     static void EnableAnsiOnWindows()

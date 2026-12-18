@@ -36,30 +36,32 @@ public class CustomTemplate : DviZeConsoleTemplate, IDefaultTemplate // Implemen
 
     IExceptionComponent IDefaultTemplate.Exception => exceptionBlock;
 
-    public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleTemplateWritingContext writingContext)
+    public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
         if (timestampField.HasValue(in logEntry))
         {
-            timestampField.Write(in logEntry, writingContext);
-            writingContext.Write(" » ");
+            timestampField.Write(in logEntry, writer);
+            writer.Write(" » ");
         }
 
         // Unlike DefaultTemplate, this one only styles the log level portion.
-        ansiStyle.Write(in logEntry, writingContext);
+        ansiStyle.Write(in logEntry, writer);
 
-        logLevelField.Write(in logEntry, writingContext);
+        logLevelField.Write(in logEntry, writer);
 
         // This removes the styling.
-        ansiReset.Write(in logEntry, writingContext);
+        ansiReset.Write(in logEntry, writer);
 
         if (messageField.HasValue(in logEntry))
         {
-            writingContext.Write(' ');
-            messageField.Write(in logEntry, writingContext);
+            writer.Write(' ');
+            messageField.Write(in logEntry, writer);
         }
 
-        scopeBlock.Write(in logEntry, writingContext);
+        writer.NextBlock();
+        scopeBlock.Write(in logEntry, writer);
 
-        exceptionBlock.Write(in logEntry, writingContext);
+        writer.NextBlock();
+        exceptionBlock.Write(in logEntry, writer);
     }
 }

@@ -12,6 +12,7 @@ public class ExampleBackgroundService(ILogger<ExampleBackgroundService> logger) 
         logger.LogInformation(DemoEventIds.Rgb, "Orange, from its red, green and blue values.");
         logger.LogInformation(DemoEventIds.Palette, "Blue, from its index in the 256-color palette.");
         logger.LogInformation(DemoEventIds.Background, "Black on green.");
+        logger.LogInformation(DemoEventIds.ExtendedBackground, "Black on green, to the end of the line.");
         logger.LogInformation(DemoEventIds.Swapped, "Cyan, swapped into the background.");
         logger.LogInformation(DemoEventIds.Bold, "Bold.");
         logger.LogInformation(DemoEventIds.Dim, "Dim.");

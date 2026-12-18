@@ -36,9 +36,7 @@ public sealed class DviZeConsoleOptions : IValidateOptions<DviZeConsoleOptions>
         }
     }
 
-    public bool UseExactWrapWorkaround { get; set; } = true;
-
-    public string ExactWrapWorkaroundText { get; set; } = " ";
+    public bool ExtendBackgroundColorToEndOfLine { get; set; }
 
     public IDictionary<LogLevel, DviZeConsoleStyle> DefaultStyles { get; } = new Dictionary<LogLevel, DviZeConsoleStyle>
     {

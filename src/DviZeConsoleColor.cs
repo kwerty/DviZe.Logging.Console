@@ -11,8 +11,6 @@ namespace Kwerty.DviZe.Logging.Console;
 [TypeConverter(typeof(Converter))]
 public readonly record struct DviZeConsoleColor
 {
-    internal const string colorResetCode = "\x1B[0m"; // SGR Reset.
-    internal const string backgroundFillCode = "\x1b[K"; // CSI Erase in Line.
     static readonly Dictionary<string, DviZeConsoleColor> colors;
     readonly string name;
     internal readonly string foregroundCode;

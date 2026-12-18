@@ -37,6 +37,8 @@ public interface IDefaultTemplate : IDviZeConsoleTemplate
 
         public DviZeConsoleColor BackgroundColor { set => _ = value; }
 
+        public bool ExtendBackgroundColorToEndOfLine { set => _ = value; }
+
         public bool SwapForegroundAndBackgroundColors { set => _ = value; }
 
         public bool Bold { set => _ = value; }

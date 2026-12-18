@@ -9,5 +9,5 @@ public abstract class DviZeConsoleTemplate : IDviZeConsoleTemplate
         this.options = options;
     }
 
-    public abstract void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleTemplateWritingContext writingContext);
+    public abstract void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer);
 }
