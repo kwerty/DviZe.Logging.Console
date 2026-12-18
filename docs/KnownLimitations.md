@@ -2,6 +2,26 @@
 
 These aren't bugs waiting for a fix. They're known, understood and here to stay, for the reasons given.
 
+## UTF-8 is left to the app to enable
+
+🔥 Windows Terminal supports emojis, but you must enable UTF-8. DviZeConsole doesn't turn it on for you,
+as it affects the whole app.
+
+```csharp
+public static async Task Main(string[] args)
+{
+    Console.OutputEncoding = Encoding.UTF8;
+    // ...
+}
+```
+
+## Style support varies by terminal
+
+Not every terminal renders every style. Where a style isn't supported, the terminal shows the text without it.
+
+The classic Windows conhost has limited style support, while Microsoft's modern
+[Windows Terminal](https://apps.microsoft.com/detail/9n0dx20hk701) supports every style.
+
 ## An occasional empty row
 
 With colors on, DviZeConsole ends each line with a few extra ANSI commands to keep background colors consistent across
