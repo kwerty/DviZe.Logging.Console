@@ -17,7 +17,9 @@ public class Program
             .AddFilter("Microsoft.Hosting.Lifetime", LogLevel.None)
             .AddDviZeConsole(consoleBuilder =>
             {
-                // On Windows, most of these styles only work in Windows Terminal, the default terminal since Windows 11 22H2.
+                // Style support varies by terminal. The classic Windows conhost has limited style support, while
+                // Windows Terminal supports every style. Where a style isn't supported, the terminal shows the
+                // text without it.
 
                 consoleBuilder
                     .StripNamespace("StylesExampleApp1")

@@ -21,7 +21,7 @@ public class ExampleBackgroundService(ILogger<ExampleBackgroundService> logger) 
             SomeValue = "Some value",
             SomeOtherValue = true,
         };
-        logger.Log(LogLevel.Information, eventId: 0, customLogState, exception: null, static  (_, _) => "Log message with custom log state.");
+        logger.Log(LogLevel.Information, eventId: 0, customLogState, exception: null, static (_, _) => "Log message with custom log state.");
 
         await Task.Delay(1000);
 
