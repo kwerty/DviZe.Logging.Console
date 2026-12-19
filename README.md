@@ -14,7 +14,7 @@ A custom `ConsoleFormatter` for the .NET `ConsoleLoggerProvider`, unlocking exte
 
 🎨 Built-in `StyleComposer` lets you customize colors and other styles by category, namespace, class or event ID.
 
-⚡ Built for the hot path, goes to great lengths to keep allocations to the absolute minimum.
+⚡ Designed for the hot path, allocating nothing of its own for a typical log entry.
 
 ## Usage
 
@@ -35,7 +35,7 @@ loggingBuilder.AddDviZeConsole<YourCustomTemplate>(consoleBuilder =>
             [LogLevel.Information] = new() { ForegroundColor = DviZeConsoleColor.White },
             [LogLevel.Warning] = new() { ForegroundColor = DviZeConsoleColor.Black, BackgroundColor = DviZeConsoleColor.DarkYellow },
             [LogLevel.Error] = new() { ForegroundColor = DviZeConsoleColor.White, BackgroundColor = DviZeConsoleColor.DarkRed },
-            [LogLevel.Critical] = new() { ForegroundColor = DviZeConsoleColor.White, BackgroundColor = DviZeConsoleColor.DarkRed },
+            [LogLevel.Critical] = new() { ForegroundColor = DviZeConsoleColor.White, BackgroundColor = DviZeConsoleColor.DarkRed, UnderlineStyle = DviZeConsoleUnderlineStyle.Single },
         });
 });
 
@@ -80,6 +80,7 @@ public class YourCustomComposer : DviZeConsoleComposer, IDviZeConsoleComposer<ID
             && customLogState.ContainsSensitiveMaterial)
         {
             template.Style.BackgroundColor = DviZeConsoleColor.DarkGray;
+            template.Style.Italic = true;
             template.Message.Value = "[Redacted]";
         }
     }
