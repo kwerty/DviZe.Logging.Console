@@ -1,38 +1,21 @@
 namespace Kwerty.DviZe.Logging.Console.Templates.Components;
 
-public sealed class DefaultCategoryField : DviZeConsoleTemplate, ICategoryComponent
+public sealed class DefaultCategoryField : ValueComponentBase<string>, ICategoryComponent
 {
-    bool isOverridden;
-    string overrideValue;
-
-    public override void Reset(DviZeConsoleOptions options)
-    {
-        base.Reset(options);
-        isOverridden = false;
-        overrideValue = null;
-    }
-
     string ICategoryComponent.Value
     {
-        set
-        {
-            isOverridden = true;
-            overrideValue = value;
-        }
+        set => SetValue(value);
     }
-
-    public bool HasValue<TState>(in DviZeConsoleLogEntry<TState> logEntry)
-        => GetEffectiveValue(in logEntry) != null;
 
     public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
-        var effectiveValue = GetEffectiveValue(in logEntry);
-        if (effectiveValue != null)
+        var category = GetValue(in logEntry);
+        if (category != null)
         {
-            writer.Write(effectiveValue);
+            writer.Write(category);
         }
     }
 
-    string GetEffectiveValue<TState>(in DviZeConsoleLogEntry<TState> logEntry)
-        => isOverridden ? overrideValue : logEntry.Category;
+    protected override string GetDefaultValue<TState>(in DviZeConsoleLogEntry<TState> logEntry)
+        => logEntry.Category;
 }

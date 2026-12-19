@@ -2,39 +2,22 @@ using Microsoft.Extensions.Logging;
 
 namespace Kwerty.DviZe.Logging.Console.Templates.Components;
 
-public sealed class DefaultEventIdField : DviZeConsoleTemplate, IEventIdComponent
+public sealed class DefaultEventIdField : ValueComponentBase<EventId?>, IEventIdComponent
 {
-    bool isOverridden;
-    EventId? overrideValue;
-
-    public override void Reset(DviZeConsoleOptions options)
-    {
-        base.Reset(options);
-        isOverridden = false;
-        overrideValue = null;
-    }
-
     EventId? IEventIdComponent.Value
     {
-        set
-        {
-            isOverridden = true;
-            overrideValue = value;
-        }
+        set => SetValue(value);
     }
-
-    public bool HasValue<TState>(in DviZeConsoleLogEntry<TState> logEntry)
-        => GetEffectiveValue(in logEntry) != null;
 
     public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
-        var effectiveValue = GetEffectiveValue(in logEntry);
-        if (effectiveValue.HasValue)
+        var eventId = GetValue(in logEntry);
+        if (eventId.HasValue)
         {
-            writer.Write(effectiveValue.Value.Id);
+            writer.Write(eventId.Value.Id);
         }
     }
 
-    EventId? GetEffectiveValue<TState>(in DviZeConsoleLogEntry<TState> logEntry)
-        => isOverridden ? overrideValue : logEntry.EventId;
+    protected override EventId? GetDefaultValue<TState>(in DviZeConsoleLogEntry<TState> logEntry)
+        => logEntry.EventId;
 }

@@ -2,39 +2,22 @@ using System;
 
 namespace Kwerty.DviZe.Logging.Console.Templates.Components;
 
-public sealed class DefaultTimestampField : DviZeConsoleTemplate, ITimestampComponent
+public sealed class DefaultTimestampField : ValueComponentBase<DateTimeOffset?>, ITimestampComponent
 {
-    bool isOverridden;
-    DateTimeOffset? overrideValue;
-
-    public override void Reset(DviZeConsoleOptions options)
-    {
-        base.Reset(options);
-        isOverridden = false;
-        overrideValue = null;
-    }
-
     DateTimeOffset? ITimestampComponent.Value
     {
-        set
-        {
-            isOverridden = true;
-            overrideValue = value;
-        }
+        set => SetValue(value);
     }
-
-    public bool HasValue<TState>(in DviZeConsoleLogEntry<TState> logEntry)
-        => GetEffectiveValue(in logEntry) != null;
 
     public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
-        var effectiveValue = GetEffectiveValue(in logEntry);
-        if (effectiveValue.HasValue)
+        var timestamp = GetValue(in logEntry);
+        if (timestamp.HasValue)
         {
-            writer.Write(effectiveValue.Value, options.TimestampFormat);
+            writer.Write(timestamp.Value, options.TimestampFormat);
         }
     }
 
-    DateTimeOffset? GetEffectiveValue<TState>(in DviZeConsoleLogEntry<TState> logEntry)
-        => isOverridden ? overrideValue : logEntry.Timestamp;
+    protected override DateTimeOffset? GetDefaultValue<TState>(in DviZeConsoleLogEntry<TState> logEntry)
+        => logEntry.Timestamp;
 }

@@ -2,37 +2,19 @@ using System;
 
 namespace Kwerty.DviZe.Logging.Console.Templates.Components;
 
-public sealed class DefaultExceptionBlock : DviZeConsoleTemplate, IExceptionComponent
+public sealed class DefaultExceptionBlock : ValueComponentBase<string>, IExceptionComponent
 {
-    bool didCompute;
-    string computedValue;
-    bool isOverridden;
-    string overrideValue;
-
-    public override void Reset(DviZeConsoleOptions options)
-    {
-        base.Reset(options);
-        didCompute = false;
-        computedValue = null;
-        isOverridden = false;
-        overrideValue = null;
-    }
-
     string IExceptionComponent.Value
     {
-        set
-        {
-            isOverridden = true;
-            overrideValue = value;
-        }
+        set => SetValue(value);
     }
 
     public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
-        var effectiveValue = GetEffectiveValue(in logEntry);
-        if (effectiveValue != null)
+        var exceptionString = GetValue(in logEntry);
+        if (exceptionString != null)
         {
-            foreach (var line in effectiveValue.AsSpan().EnumerateLines())
+            foreach (var line in exceptionString.AsSpan().EnumerateLines())
             {
                 writer.Write("│ ");
                 writer.WriteLine(line);
@@ -40,25 +22,16 @@ public sealed class DefaultExceptionBlock : DviZeConsoleTemplate, IExceptionComp
         }
     }
 
-    string GetEffectiveValue<TState>(in DviZeConsoleLogEntry<TState> logEntry)
+    protected override string GetDefaultValue<TState>(in DviZeConsoleLogEntry<TState> logEntry)
     {
-        if (isOverridden)
-        {
-            return overrideValue;
-        }
-        else if (logEntry.WasBuffered)
+        if (logEntry.WasBuffered)
         {
             return logEntry.BufferedExceptionString;
         }
         else
         {
-            if (!didCompute)
-            {
-                var computedValue = logEntry.Exception?.ToString();
-                this.computedValue = !string.IsNullOrEmpty(computedValue) ? computedValue : null;
-                didCompute = true;
-            }
-            return computedValue;
+            var exceptionString = logEntry.Exception?.ToString();
+            return !string.IsNullOrEmpty(exceptionString) ? exceptionString : null;
         }
     }
 }
