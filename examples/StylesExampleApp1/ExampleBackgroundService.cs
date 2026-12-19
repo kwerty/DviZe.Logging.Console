@@ -14,7 +14,7 @@ public class ExampleBackgroundService(ILogger<ExampleBackgroundService> logger) 
         logger.LogInformation(DemoEventIds.Background, "Black on green.");
         logger.LogInformation(DemoEventIds.ExtendedBackground, "Black on green, to the end of the line.");
         logger.LogInformation(DemoEventIds.Swapped, "Cyan, swapped into the background.");
-        logger.LogInformation(DemoEventIds.Bold, "Bold.");
+        logger.LogInformation(DemoEventIds.BoldOrIntense, "Bold or intense.");
         logger.LogInformation(DemoEventIds.Dim, "Dim.");
         logger.LogInformation(DemoEventIds.Italic, "Italic.");
         logger.LogInformation(DemoEventIds.Underline, "Underline.");

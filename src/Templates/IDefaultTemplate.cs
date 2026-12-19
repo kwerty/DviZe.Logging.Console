@@ -41,7 +41,7 @@ public interface IDefaultTemplate : IDviZeConsoleTemplate
 
         public bool SwapForegroundAndBackgroundColors { set => _ = value; }
 
-        public bool Bold { set => _ = value; }
+        public bool BoldOrIntense { set => _ = value; }
 
         public bool Dim { set => _ = value; }
 

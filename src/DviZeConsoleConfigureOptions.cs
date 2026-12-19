@@ -42,7 +42,7 @@ internal sealed class DviZeConsoleConfigureOptions(ILoggerProviderConfiguration<
                     BackgroundColor = ParseColor(styleSection[nameof(DviZeConsoleStyle.BackgroundColor)]),
                     ExtendBackgroundColorToEndOfLine = ParseBool(styleSection[nameof(DviZeConsoleStyle.ExtendBackgroundColorToEndOfLine)]),
                     SwapForegroundAndBackgroundColors = ParseBool(styleSection[nameof(DviZeConsoleStyle.SwapForegroundAndBackgroundColors)]),
-                    Bold = ParseBool(styleSection[nameof(DviZeConsoleStyle.Bold)]),
+                    BoldOrIntense = ParseBool(styleSection[nameof(DviZeConsoleStyle.BoldOrIntense)]),
                     Dim = ParseBool(styleSection[nameof(DviZeConsoleStyle.Dim)]),
                     Italic = ParseBool(styleSection[nameof(DviZeConsoleStyle.Italic)]),
                     UnderlineStyle = ParseUnderlineStyle(styleSection[nameof(DviZeConsoleStyle.UnderlineStyle)]),

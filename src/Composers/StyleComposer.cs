@@ -37,9 +37,9 @@ public sealed class StyleComposer<TTemplate>
             template.Style.SwapForegroundAndBackgroundColors = style.SwapForegroundAndBackgroundColors.Value;
         }
 
-        if (style.Bold.HasValue)
+        if (style.BoldOrIntense.HasValue)
         {
-            template.Style.Bold = style.Bold.Value;
+            template.Style.BoldOrIntense = style.BoldOrIntense.Value;
         }
 
         if (style.Dim.HasValue)

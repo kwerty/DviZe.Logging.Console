@@ -14,7 +14,7 @@ public readonly record struct DviZeConsoleStyle
 
     public bool? SwapForegroundAndBackgroundColors { get; init; }
 
-    public bool? Bold { get; init; }
+    public bool? BoldOrIntense { get; init; }
 
     public bool? Dim { get; init; }
 
@@ -40,7 +40,7 @@ public readonly record struct DviZeConsoleStyle
             BackgroundColor = style2.BackgroundColor ?? style1.BackgroundColor,
             ExtendBackgroundColorToEndOfLine = style2.ExtendBackgroundColorToEndOfLine ?? style1.ExtendBackgroundColorToEndOfLine,
             SwapForegroundAndBackgroundColors = style2.SwapForegroundAndBackgroundColors ?? style1.SwapForegroundAndBackgroundColors,
-            Bold = style2.Bold ?? style1.Bold,
+            BoldOrIntense = style2.BoldOrIntense ?? style1.BoldOrIntense,
             Dim = style2.Dim ?? style1.Dim,
             Italic = style2.Italic ?? style1.Italic,
             UnderlineStyle = style2.UnderlineStyle ?? style1.UnderlineStyle,

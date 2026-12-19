@@ -10,7 +10,7 @@ public interface IStyleComponent : IDviZeConsoleTemplate
 
     bool SwapForegroundAndBackgroundColors { set; }
 
-    bool Bold { set; }
+    bool BoldOrIntense { set; }
 
     bool Dim { set; }
 

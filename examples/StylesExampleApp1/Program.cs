@@ -26,7 +26,7 @@ public class Program
                     .UseStyleForEventId(DemoEventIds.Background, new DviZeConsoleStyle { ForegroundColor = DviZeConsoleColor.Black, BackgroundColor = DviZeConsoleColor.Green })
                     .UseStyleForEventId(DemoEventIds.ExtendedBackground, new DviZeConsoleStyle { ForegroundColor = DviZeConsoleColor.Black, BackgroundColor = DviZeConsoleColor.Green, ExtendBackgroundColorToEndOfLine = true })
                     .UseStyleForEventId(DemoEventIds.Swapped, new DviZeConsoleStyle { ForegroundColor = DviZeConsoleColor.Cyan, SwapForegroundAndBackgroundColors = true })
-                    .UseStyleForEventId(DemoEventIds.Bold, new DviZeConsoleStyle { Bold = true })
+                    .UseStyleForEventId(DemoEventIds.BoldOrIntense, new DviZeConsoleStyle { BoldOrIntense = true })
                     .UseStyleForEventId(DemoEventIds.Dim, new DviZeConsoleStyle { Dim = true })
                     .UseStyleForEventId(DemoEventIds.Italic, new DviZeConsoleStyle { Italic = true })
                     .UseStyleForEventId(DemoEventIds.Underline, new DviZeConsoleStyle { UnderlineStyle = DviZeConsoleUnderlineStyle.Single })

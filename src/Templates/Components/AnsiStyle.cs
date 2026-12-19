@@ -30,9 +30,9 @@ public class AnsiStyle(DviZeConsoleStyle initial = default) : DviZeConsoleTempla
         set => style = style with { SwapForegroundAndBackgroundColors = value };
     }
 
-    bool IStyleComponent.Bold
+    bool IStyleComponent.BoldOrIntense
     {
-        set => style = style with { Bold = value };
+        set => style = style with { BoldOrIntense = value };
     }
 
     bool IStyleComponent.Dim

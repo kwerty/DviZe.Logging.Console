@@ -99,7 +99,7 @@ public sealed class DviZeConsoleWriter
             styleCodes.Append("\e[7m");
         }
 
-        if (style.Bold == true)
+        if (style.BoldOrIntense == true)
         {
             styleCodes.Append("\e[1m");
         }

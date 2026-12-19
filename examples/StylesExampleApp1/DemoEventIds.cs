@@ -9,7 +9,7 @@ public static class DemoEventIds
     public static readonly EventId Background = 3;
     public static readonly EventId ExtendedBackground = 4;
     public static readonly EventId Swapped = 5;
-    public static readonly EventId Bold = 6;
+    public static readonly EventId BoldOrIntense = 6;
     public static readonly EventId Dim = 7;
     public static readonly EventId Italic = 8;
     public static readonly EventId Underline = 9;
