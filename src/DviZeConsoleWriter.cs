@@ -27,7 +27,7 @@ public sealed class DviZeConsoleWriter
     DviZeConsoleStyle style;
     bool isStyleOwed; // styleCodes will be sent with the next text.
     readonly StringBuilder styleCodes = new(64);
-    char[] formatBuffer = new char[32];
+    char[] formatBuffer = new char[64];
 
     internal DviZeConsoleWriter()
     {
@@ -43,6 +43,12 @@ public sealed class DviZeConsoleWriter
         style = default;
         isStyleOwed = default;
         styleCodes.Clear();
+    }
+
+    // The writer may be reused across log entries, so textWriter needs to be released manually.
+    internal void ReleaseTextWriter()
+    {
+        textWriter = null;
     }
 
     /// <summary>

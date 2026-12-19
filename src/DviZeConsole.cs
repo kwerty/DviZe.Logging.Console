@@ -4,39 +4,40 @@ using Microsoft.Extensions.Logging.Console;
 using Microsoft.Extensions.Options;
 using System;
 using System.IO;
+using System.Text;
 
 namespace Kwerty.DviZe.Logging.Console;
 
 public sealed class DviZeConsole<TTemplate> : ConsoleFormatter, IDisposable where TTemplate : DviZeConsoleTemplate, new()
 {
-    [ThreadStatic] static TTemplate templateThreadStatic;
-    [ThreadStatic] static DviZeConsoleWriter writerThreadStatic;
+    const int bufferTrimmingCapacity = 1024; // Same as the downstream buffer in Microsoft's ConsoleLogger.
+    [ThreadStatic] static ThreadLocalState threadLocalState;
     DviZeConsoleOptions options;
     readonly IDisposable optionsSubscription;
 
-    internal DviZeConsole(string name, IOptionsMonitor<DviZeConsoleOptions> options)
+    internal DviZeConsole(string name, IOptionsMonitor<DviZeConsoleOptions> optionsMonitor)
         : base(name)
     {
-        this.options = options.Get(Name);
+        options = optionsMonitor.Get(Name);
 
         if (OperatingSystem.IsWindows()
-            && this.options.EffectiveColorBehavior == LoggerColorBehavior.Enabled)
+            && options.EffectiveColorBehavior == LoggerColorBehavior.Enabled)
         {
             EnableAnsiOnWindows();
         }
 
-        optionsSubscription = options.OnChange((opts, name) =>
+        optionsSubscription = optionsMonitor.OnChange((opts, name) =>
         {
             if (name == Name)
             {
-                this.options = opts;
+                options = opts;
             }
         });
     }
 
     public override void Write<TState>(in LogEntry<TState> logEntry, IExternalScopeProvider scopeProvider, TextWriter textWriter)
     {
-        var options = this.options;
+        var options = this.options; // Snapshot.
         var namespaceResolver = DviZeConsoleNamespaceResolver.GetResolver(options.LoggerCategoriesAreUnbounded);
 
         if (logEntry.State is BufferedLogRecord bufferedRecord)
@@ -72,20 +73,55 @@ public sealed class DviZeConsole<TTemplate> : ConsoleFormatter, IDisposable wher
 
     static void WriteCore<TState>(in DviZeConsoleLogEntry<TState> dviZeLogEntry, TextWriter textWriter, DviZeConsoleOptions options)
     {
-        var template = templateThreadStatic ??= new TTemplate();
-        template.Reset(options);
+        var state = threadLocalState ??= new ThreadLocalState();
 
-        foreach (IDviZeConsoleComposer<TTemplate> composer in options.composers)
+        // Writing a log entry can trigger another (eg.. a ToString() triggers an EF Core lazy load, which itself logs).
+        var isNested = state.depth > 0;
+
+        var entryState = isNested
+            ? new EntryState() // Nested log entries require additional allocations.
+            : state.entryState;
+
+        state.depth++;
+
+        try
         {
-            composer.Compose(in dviZeLogEntry, template);
+            entryState.template.Reset(options);
+
+            foreach (var composer in options.composers)
+            {
+                ((IDviZeConsoleComposer<TTemplate>)composer).Compose(in dviZeLogEntry, entryState.template);
+            }
+
+            entryState.writer.Reset(entryState.buffer, options);
+
+            entryState.template.Write(in dviZeLogEntry, entryState.writer);
+
+            entryState.writer.NextBlock();
+
+            // Each entry is written to its own buffer, then copied to textWriter in a single write, so entries never
+            // interleave, and an exception thrown while writing leaves nothing partially written.
+            textWriter.Write(entryState.buffer.GetStringBuilder());
         }
+        finally
+        {
+            if (!isNested) // A nested entry's state needs no cleaning up, as it's being discarded.
+            {
+                var builder = entryState.buffer.GetStringBuilder();
 
-        var writer = writerThreadStatic ??= new DviZeConsoleWriter();
-        writer.Reset(textWriter, options);
+                if (builder.Capacity > bufferTrimmingCapacity) // At this size, replacing is cheaper than clearing.
+                {
+                    entryState.writer.ReleaseTextWriter();
+                    entryState.buffer = new StringWriter(new StringBuilder(bufferTrimmingCapacity));
+                }
+                else
+                {
+                    builder.Clear();
+                }
+            }
 
-        template.Write(in dviZeLogEntry, writer);
-
-        writer.NextBlock();
+            state.depth--;
+        }
     }
 
     static void EnableAnsiOnWindows()
@@ -102,5 +138,18 @@ public sealed class DviZeConsole<TTemplate> : ConsoleFormatter, IDisposable wher
     public void Dispose()
     {
         optionsSubscription.Dispose();
+    }
+
+    sealed class ThreadLocalState
+    {
+        public readonly EntryState entryState = new();
+        public int depth;
+    }
+
+    sealed class EntryState
+    {
+        public readonly TTemplate template = new();
+        public readonly DviZeConsoleWriter writer = new();
+        public StringWriter buffer = new();
     }
 }
