@@ -23,7 +23,7 @@ public class CustomComposer : DviZeConsoleComposer, IDviZeConsoleComposer<IDefau
 
         // Extracting data from log entry TState and displaying it in the scope block.
 
-        if (logEntry.State is CustomLogState customLogState)
+        if (logEntry.TryGetState<CustomLogState>(out var customLogState))
         {
             template.Scope.AddItem($"Some value: {customLogState.SomeValue}");
             template.Scope.AddItem($"Some other value: {customLogState.SomeOtherValue}");
@@ -31,7 +31,7 @@ public class CustomComposer : DviZeConsoleComposer, IDviZeConsoleComposer<IDefau
 
         // Redacting sensitive information.
 
-        if (logEntry.State is SensitiveLogState sensitiveLogState
+        if (logEntry.TryGetState<SensitiveLogState>(out var sensitiveLogState)
             && sensitiveLogState.ContainsSensitiveMaterial)
         {
             template.Style.BackgroundColor = DviZeConsoleColor.DarkGray;

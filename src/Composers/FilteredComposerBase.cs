@@ -15,63 +15,10 @@ public abstract class FilteredComposerBase<TTemplate>
 
     public void Compose<TState>(in DviZeConsoleLogEntry<TState> logEntry, TTemplate template)
     {
-        if (filteringCriteria.Category != null)
+        if (filteringCriteria.Matches(in logEntry))
         {
-            if (!logEntry.Category.Equals(filteringCriteria.Category, StringComparison.Ordinal))
-            {
-                return;
-            }
+            ComposeCore(in logEntry, template);
         }
-
-        if (filteringCriteria.Namespace != null)
-        {
-            if (logEntry.Namespace == null)
-            {
-                return;
-            }
-
-            if (filteringCriteria.MatchNamespaceExactly)
-            {
-                if (!logEntry.Namespace.Equals(filteringCriteria.Namespace, StringComparison.Ordinal))
-                {
-                    return;
-                }
-            }
-            else
-            {
-                var isMatch = logEntry.Namespace.StartsWith(filteringCriteria.Namespace, StringComparison.Ordinal)
-                    && (logEntry.Namespace.Length == filteringCriteria.Namespace.Length
-                        || logEntry.Namespace[filteringCriteria.Namespace.Length] == '.');
-
-                if (!isMatch)
-                {
-                    return;
-                }
-            }
-        }
-
-        if (filteringCriteria.ClassName != null)
-        {
-            if (logEntry.ClassName == null)
-            {
-                return;
-            }
-
-            if (!logEntry.ClassName.Equals(filteringCriteria.ClassName, StringComparison.Ordinal))
-            {
-                return;
-            }
-        }
-
-        if (filteringCriteria.EventId.HasValue)
-        {
-            if (logEntry.EventId != filteringCriteria.EventId.Value)
-            {
-                return;
-            }
-        }
-
-        ComposeCore(in logEntry, template);
     }
 
     protected abstract void ComposeCore<TState>(in DviZeConsoleLogEntry<TState> logEntry, TTemplate template);

@@ -76,7 +76,7 @@ public class YourCustomComposer : DviZeConsoleComposer, IDviZeConsoleComposer<ID
 {
     public void Compose<TState>(in DviZeConsoleLogEntry<TState> logEntry, IDefaultTemplate template)
     {
-        if (logEntry.State is YourCustomLogState customLogState
+        if (logEntry.TryGetState<YourCustomLogState>(out var customLogState)
             && customLogState.ContainsSensitiveMaterial)
         {
             template.Style.BackgroundColor = DviZeConsoleColor.DarkGray;

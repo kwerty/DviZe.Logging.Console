@@ -38,6 +38,30 @@ public ref struct DviZeConsoleLogEntry<TState>
     public readonly void ForEachScope<TScopeState>(Action<object, TScopeState> callback, TScopeState state)
         => scopeProvider?.ForEachScope(callback, state);
 
+    /// <summary>
+    /// Gets the entry's state if it's a <typeparamref name="T"/>.
+    /// </summary>
+    public readonly bool TryGetState<T>(out T state)
+    {
+        // Avoids unnecessary boxing.
+        if (typeof(TState).IsValueType
+            && default(TState) != null
+            && !typeof(T).IsAssignableFrom(typeof(TState)))
+        {
+            state = default;
+            return false;
+        }
+
+        if (State is T t)
+        {
+            state = t;
+            return true;
+        }
+
+        state = default;
+        return false;
+    }
+
     public string Namespace => (namespaceResult ??= namespaceResolver.Resolve(Category)).Namespace;
 
     public string ClassName => (namespaceResult ??= namespaceResolver.Resolve(Category)).ClassName;

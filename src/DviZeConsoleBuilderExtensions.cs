@@ -25,5 +25,8 @@ public static class DviZeConsoleBuilderExtensions
 
         public DviZeConsoleBuilder<TTemplate> UseStyleForEventId(EventId eventId, DviZeConsoleStyle style)
             => builder.AddComposer(() => new StyleComposer<TTemplate>(style, FilteringCriteria.FilterByEventId(eventId)));
+
+        public DviZeConsoleBuilder<TTemplate> UseStyleForLogState<TLogState>(DviZeConsoleStyle style)
+            => builder.AddComposer(() => new StyleComposer<TTemplate>(style, FilteringCriteria.FilterByLogState<TLogState>()));
     }
 }
