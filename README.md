@@ -12,7 +12,7 @@ A custom `ConsoleFormatter` for the .NET `ConsoleLoggerProvider`, unlocking exte
 
 ✂️ Built-in `StripNamespaceComposer` lets you strip namespaces down to what matters, eg.. `Kwerty.DviZe.Win.Hooks` becomes `Win.Hooks`.
 
-🎨 Built-in `StyleComposer` lets you customize colors and other styles by category, namespace, class or event ID.
+🎨 Built-in `StyleComposer` lets you customize colors and other styles by category, namespace, class, event ID or log state type.
 
 ⚡ Designed for the hot path, allocating nothing of its own for a typical log entry.
 

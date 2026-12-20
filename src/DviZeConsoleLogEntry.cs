@@ -39,20 +39,20 @@ public ref struct DviZeConsoleLogEntry<TState>
         => scopeProvider?.ForEachScope(callback, state);
 
     /// <summary>
-    /// Gets the entry's state if it's a <typeparamref name="T"/>.
+    /// Gets the entry's state if it's a <typeparamref name="TLogState"/>.
     /// </summary>
-    public readonly bool TryGetState<T>(out T state)
+    public readonly bool TryGetState<TLogState>(out TLogState state)
     {
         // Avoids unnecessary boxing.
         if (typeof(TState).IsValueType
             && default(TState) != null
-            && !typeof(T).IsAssignableFrom(typeof(TState)))
+            && !typeof(TLogState).IsAssignableFrom(typeof(TState)))
         {
             state = default;
             return false;
         }
 
-        if (State is T t)
+        if (State is TLogState t)
         {
             state = t;
             return true;
