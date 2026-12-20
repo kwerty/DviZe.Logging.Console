@@ -4,17 +4,29 @@ using System.Reflection.Metadata;
 
 namespace Kwerty.DviZe.Logging.Console;
 
-internal class DviZeConsoleNamespaceResolver
+internal sealed class DviZeConsoleNamespaceResolver
 {
-    static readonly DviZeConsoleNamespaceResolver uncached = new();
-    static readonly DviZeConsoleNamespaceResolver cached = new CachedImpl();
+    static readonly ConcurrentDictionary<string, (string Namespace, string ClassName)> cache = [];
+    bool loggerCategoriesAreUnbounded;
+    (string Namespace, string ClassName)? result;
 
-    DviZeConsoleNamespaceResolver()
+    public void Reset(DviZeConsoleOptions options)
     {
+        loggerCategoriesAreUnbounded = options.LoggerCategoriesAreUnbounded;
+        result = null;
     }
 
-    public virtual (string Namespace, string ClassName) Resolve(string category)
-        => ResolveCore(category);
+    public (string Namespace, string ClassName) Resolve(string category)
+    {
+        if (!result.HasValue)
+        {
+            result = loggerCategoriesAreUnbounded
+                ? ResolveCore(category)
+                : cache.GetOrAdd(category, ResolveCore);
+        }
+
+        return result.Value;
+    }
 
     static (string Namespace, string ClassName) ResolveCore(string category)
     {
@@ -35,16 +47,5 @@ internal class DviZeConsoleNamespaceResolver
         }
 
         return (top.Namespace, typeName.Name);
-    }
-
-    public static DviZeConsoleNamespaceResolver GetResolver(bool loggerCategoriesAreUnbounded)
-        => loggerCategoriesAreUnbounded ? uncached : cached;
-
-    sealed class CachedImpl : DviZeConsoleNamespaceResolver
-    {
-        static readonly ConcurrentDictionary<string, (string Namespace, string ClassName)> cache = [];
-
-        public override (string Namespace, string ClassName) Resolve(string category)
-            => cache.GetOrAdd(category, ResolveCore);
     }
 }
