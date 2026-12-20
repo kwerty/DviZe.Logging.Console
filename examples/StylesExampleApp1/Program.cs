@@ -14,7 +14,8 @@ public class Program
         var builder = Host.CreateApplicationBuilder(args);
 
         builder.Logging
-            .AddFilter("Microsoft.Hosting.Lifetime", LogLevel.None)
+            .AddFilter("Microsoft", LogLevel.None)
+            .ClearProviders() // Stops logging to the Windows Event Log.
             .AddDviZeConsole(consoleBuilder =>
             {
                 // Style support varies by terminal. The classic Windows conhost has limited style support, while

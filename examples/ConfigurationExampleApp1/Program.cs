@@ -2,7 +2,7 @@
 using Kwerty.DviZe.Logging.Console.Templates;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using System;
+using Microsoft.Extensions.Logging;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 
@@ -33,6 +33,7 @@ public class Program
         // Note, the app prints the path of the appsettings.json it reads, typically in the build output folder.
 
         builder.Logging
+            .ClearProviders() // Stops logging to the Windows Event Log.
 
             // A console named Compact, which Logging:Console:FormatterName in appsettings.json picks to start with.
             .AddDviZeConsole<DefaultTemplate>("Compact", consoleBuilder =>

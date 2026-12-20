@@ -2,7 +2,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
@@ -17,6 +16,7 @@ public class Program
 
         builder.Logging
             .SetMinimumLevel(LogLevel.Debug)
+            .ClearProviders() // Stops logging to the Windows Event Log.
             .AddDviZeConsole<CustomTemplate>(consoleBuilder =>
             {
                 consoleBuilder
