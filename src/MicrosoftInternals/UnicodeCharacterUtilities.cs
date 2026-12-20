@@ -1,6 +1,7 @@
 ﻿// Copied from dotnet source.
 // https://github.com/dotnet/roslyn/blob/main/src/Compilers/Core/Portable/InternalUtilities/UnicodeCharacterUtilities.cs
 
+#nullable enable
 using RoslynString = System.String; // Modern .NET doesn't need Roslyn's compat wrapper.
 
 // Licensed to the .NET Foundation under one or more agreements.
