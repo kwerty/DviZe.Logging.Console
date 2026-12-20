@@ -30,31 +30,33 @@ internal sealed class DviZeConsoleConfigureOptions(ILoggerProviderConfiguration<
             options.TimestampFormat = section.GetValue(nameof(options.TimestampFormat), options.TimestampFormat);
             options.UseUtcTimestamp = section.GetValue(nameof(options.UseUtcTimestamp), options.UseUtcTimestamp);
             options.ColorBehavior = section.GetValue(nameof(options.ColorBehavior), options.ColorBehavior);
-            options.ExtendBackgroundColorToEndOfLine = section.GetValue(nameof(options.ExtendBackgroundColorToEndOfLine), options.ExtendBackgroundColorToEndOfLine);
+            options.BaseStyle = DviZeConsoleStyle.Merge(options.BaseStyle, ParseStyle(section.GetSection(nameof(options.BaseStyle))));
 
             foreach (var styleSection in section.GetSection(nameof(options.DefaultStyles)).GetChildren())
             {
                 var logLevel = Enum.Parse<LogLevel>(styleSection.Key, ignoreCase: true);
-
-                var style = new DviZeConsoleStyle
-                {
-                    ForegroundColor = ParseColor(styleSection[nameof(DviZeConsoleStyle.ForegroundColor)]),
-                    BackgroundColor = ParseColor(styleSection[nameof(DviZeConsoleStyle.BackgroundColor)]),
-                    ExtendBackgroundColorToEndOfLine = ParseBool(styleSection[nameof(DviZeConsoleStyle.ExtendBackgroundColorToEndOfLine)]),
-                    SwapForegroundAndBackgroundColors = ParseBool(styleSection[nameof(DviZeConsoleStyle.SwapForegroundAndBackgroundColors)]),
-                    BoldOrIntense = ParseBool(styleSection[nameof(DviZeConsoleStyle.BoldOrIntense)]),
-                    Dim = ParseBool(styleSection[nameof(DviZeConsoleStyle.Dim)]),
-                    Italic = ParseBool(styleSection[nameof(DviZeConsoleStyle.Italic)]),
-                    UnderlineStyle = ParseUnderlineStyle(styleSection[nameof(DviZeConsoleStyle.UnderlineStyle)]),
-                    UnderlineColor = ParseColor(styleSection[nameof(DviZeConsoleStyle.UnderlineColor)]),
-                    Strikethrough = ParseBool(styleSection[nameof(DviZeConsoleStyle.Strikethrough)]),
-                    Overline = ParseBool(styleSection[nameof(DviZeConsoleStyle.Overline)]),
-                    Blink = ParseBool(styleSection[nameof(DviZeConsoleStyle.Blink)]),
-                    Hidden = ParseBool(styleSection[nameof(DviZeConsoleStyle.Hidden)]),
-                };
-
-                options.DefaultStyles[logLevel] = DviZeConsoleStyle.Merge(options.DefaultStyles[logLevel], style);
+                options.DefaultStyles[logLevel] = DviZeConsoleStyle.Merge(options.DefaultStyles[logLevel], ParseStyle(styleSection));
             }
+        }
+
+        static DviZeConsoleStyle ParseStyle(IConfigurationSection section)
+        {
+            return new DviZeConsoleStyle
+            {
+                ForegroundColor = ParseColor(section[nameof(DviZeConsoleStyle.ForegroundColor)]),
+                BackgroundColor = ParseColor(section[nameof(DviZeConsoleStyle.BackgroundColor)]),
+                ExtendBackgroundColorToEndOfLine = ParseBool(section[nameof(DviZeConsoleStyle.ExtendBackgroundColorToEndOfLine)]),
+                SwapForegroundAndBackgroundColors = ParseBool(section[nameof(DviZeConsoleStyle.SwapForegroundAndBackgroundColors)]),
+                BoldOrIntense = ParseBool(section[nameof(DviZeConsoleStyle.BoldOrIntense)]),
+                Dim = ParseBool(section[nameof(DviZeConsoleStyle.Dim)]),
+                Italic = ParseBool(section[nameof(DviZeConsoleStyle.Italic)]),
+                UnderlineStyle = ParseUnderlineStyle(section[nameof(DviZeConsoleStyle.UnderlineStyle)]),
+                UnderlineColor = ParseColor(section[nameof(DviZeConsoleStyle.UnderlineColor)]),
+                Strikethrough = ParseBool(section[nameof(DviZeConsoleStyle.Strikethrough)]),
+                Overline = ParseBool(section[nameof(DviZeConsoleStyle.Overline)]),
+                Blink = ParseBool(section[nameof(DviZeConsoleStyle.Blink)]),
+                Hidden = ParseBool(section[nameof(DviZeConsoleStyle.Hidden)]),
+            };
         }
     }
 

@@ -22,11 +22,11 @@ public sealed class DviZeConsoleWriter
     TextWriter textWriter;
     bool isConsole;
     bool isColorEnabled;
-    bool extendBackgroundColorToEndOfLine;
     LineState lineState;
+    DviZeConsoleStyle baseStyle;
     DviZeConsoleStyle style;
-    bool isStyleOwed; // styleCodes will be sent with the next text.
     readonly StringBuilder styleCodes = new(64);
+    bool isStyleOwed; // When set, styleCodes will be sent with the next text.
     char[] formatBuffer = new char[64];
 
     internal DviZeConsoleWriter()
@@ -38,11 +38,12 @@ public sealed class DviZeConsoleWriter
         this.textWriter = textWriter;
         isConsole = !System.Console.IsOutputRedirected;
         isColorEnabled = options.EffectiveColorBehavior == LoggerColorBehavior.Enabled;
-        extendBackgroundColorToEndOfLine = options.ExtendBackgroundColorToEndOfLine;
         lineState = default;
+        baseStyle = options.BaseStyle;
         style = default;
         isStyleOwed = default;
         styleCodes.Clear();
+        SetStyleCore(default); // Builds an owed style from baseStyle, if colors are enabled.
     }
 
     // The writer may be reused across log entries, so textWriter needs to be released manually.
@@ -63,22 +64,27 @@ public sealed class DviZeConsoleWriter
         }
 
         lineState = default;
-        style = default;
-        isStyleOwed = default;
-        styleCodes.Clear();
+        SetStyleCore(default); // Builds an owed style from baseStyle, if colors are enabled.
     }
 
     /// <summary>
     /// Sets the style for the rest of the block.
     /// </summary>
-    public void SetStyle(in DviZeConsoleStyle style)
+    public void SetStyle(in DviZeConsoleStyle style) => SetStyleCore(in style);
+
+    /// <summary>
+    /// Resets the block's style.
+    /// </summary>
+    public void ResetStyle() => SetStyleCore(default);
+
+    void SetStyleCore(in DviZeConsoleStyle newStyle)
     {
         if (!isColorEnabled)
         {
             return;
         }
 
-        this.style = style;
+        style = DviZeConsoleStyle.Merge(baseStyle, newStyle);
         isStyleOwed = true;
 
         styleCodes.Clear()
@@ -154,11 +160,6 @@ public sealed class DviZeConsoleWriter
             styleCodes.Append("\e[8m");
         }
     }
-
-    /// <summary>
-    /// Resets the block's style.
-    /// </summary>
-    public void ResetStyle() => SetStyle(default);
 
     /// <summary>
     /// Writes <paramref name="buffer"/>.
@@ -255,8 +256,7 @@ public sealed class DviZeConsoleWriter
 
             if (isConsole) // Redirected output doesn't get the full "clean break".
             {
-                var extendBackgroundColorToEndOfLine = style.ExtendBackgroundColorToEndOfLine ?? this.extendBackgroundColorToEndOfLine;
-                var hasExtendedBackgroundCode = extendBackgroundColorToEndOfLine
+                var hasExtendedBackgroundCode = style.ExtendBackgroundColorToEndOfLine == true
                     && style.BackgroundColor.HasValue
                     && style.BackgroundColor.Value.backgroundCode != null; // A null here means the terminal's default color.
 

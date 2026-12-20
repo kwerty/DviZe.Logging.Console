@@ -60,11 +60,11 @@ public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConso
     }
 
     /// <summary>
-    /// Specifies whether backgrounds extend to the end of the line.
+    /// Configures the base style, which every style is combined with when writing to the console.
     /// </summary>
-    public DviZeConsoleBuilder<TTemplate> ExtendBackgroundColorToEndOfLine(bool enabled)
+    public DviZeConsoleBuilder<TTemplate> ConfigureBaseStyle(DviZeConsoleStyle style)
     {
-        optionsBuilder.Configure(options => options.ExtendBackgroundColorToEndOfLine = enabled);
+        optionsBuilder.Configure(options => options.BaseStyle = DviZeConsoleStyle.Merge(options.BaseStyle, style));
         return this;
     }
 

@@ -21,7 +21,7 @@ public class Program
             {
                 consoleBuilder
                     .UseStyleForNamespace("Microsoft", new DviZeConsoleStyle { ForegroundColor = DviZeConsoleColor.Cyan })
-                    .ExtendBackgroundColorToEndOfLine(true)
+                    .ConfigureBaseStyle(new DviZeConsoleStyle { ExtendBackgroundColorToEndOfLine = true })
                     .ConfigureDefaultStyles(new Dictionary<LogLevel, DviZeConsoleStyle>()
                     {
                         [LogLevel.Trace] = new() { ForegroundColor = DviZeConsoleColor.White },

@@ -36,7 +36,7 @@ public sealed class DviZeConsoleOptions : IValidateOptions<DviZeConsoleOptions>
         }
     }
 
-    public bool ExtendBackgroundColorToEndOfLine { get; set; }
+    public DviZeConsoleStyle BaseStyle { get; set; }
 
     public IDictionary<LogLevel, DviZeConsoleStyle> DefaultStyles { get; } = new Dictionary<LogLevel, DviZeConsoleStyle>
     {
