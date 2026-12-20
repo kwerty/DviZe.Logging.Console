@@ -26,15 +26,15 @@ public class CustomTemplate : DviZeConsoleTemplate, IDefaultTemplate // Implemen
         exceptionBlock.Reset(options);
     }
 
-    IStyleComponent IDefaultTemplate.Style => ansiStyle;
+    public IStyleComponent Style => ansiStyle;
 
-    ITimestampComponent IDefaultTemplate.Timestamp => timestampField;
+    public ITimestampComponent Timestamp => timestampField;
 
-    IMessageComponent IDefaultTemplate.Message => messageField;
+    public IMessageComponent Message => messageField;
 
-    IScopeComponent IDefaultTemplate.Scope => scopeBlock;
+    public IScopeComponent Scope => scopeBlock;
 
-    IExceptionComponent IDefaultTemplate.Exception => exceptionBlock;
+    public IExceptionComponent Exception => exceptionBlock;
 
     public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {

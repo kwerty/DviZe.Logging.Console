@@ -56,11 +56,11 @@ public class YourCustomTemplate : DviZeConsoleTemplate, IDefaultTemplate
         messageField.Reset(options);
     }
 
-    IStyleComponent IDefaultTemplate.Style => ansiStyle;
+    public IStyleComponent Style => ansiStyle;
 
-    ITimestampComponent IDefaultTemplate.Timestamp => timestampField;
+    public ITimestampComponent Timestamp => timestampField;
 
-    IMessageComponent IDefaultTemplate.Message => messageField;
+    public IMessageComponent Message => messageField;
 
     public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {

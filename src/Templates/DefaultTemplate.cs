@@ -26,21 +26,21 @@ public sealed class DefaultTemplate : DviZeConsoleTemplate, IDefaultTemplate
         exceptionBlock.Reset(options);
     }
 
-    IStyleComponent IDefaultTemplate.Style => ansiStyle;
+    public IStyleComponent Style => ansiStyle;
 
-    ITimestampComponent IDefaultTemplate.Timestamp => timestampField;
+    public ITimestampComponent Timestamp => timestampField;
 
-    ILogLevelComponent IDefaultTemplate.LogLevel => logLevelField;
+    public ILogLevelComponent LogLevel => logLevelField;
 
-    ICategoryComponent IDefaultTemplate.Category => categoryField;
+    public ICategoryComponent Category => categoryField;
 
-    IEventIdComponent IDefaultTemplate.EventId => eventIdField;
+    public IEventIdComponent EventId => eventIdField;
 
-    IMessageComponent IDefaultTemplate.Message => messageField;
+    public IMessageComponent Message => messageField;
 
-    IScopeComponent IDefaultTemplate.Scope => scopeBlock;
+    public IScopeComponent Scope => scopeBlock;
 
-    IExceptionComponent IDefaultTemplate.Exception => exceptionBlock;
+    public IExceptionComponent Exception => exceptionBlock;
 
     public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
