@@ -4,7 +4,7 @@ public sealed class DefaultAnsiStyle(DviZeConsoleStyle initial = default) : Ansi
 {
     public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
-        var style = DviZeConsoleStyle.Merge(options.DefaultStyles[logEntry.LogLevel], this.style);
+        var style = DviZeConsoleStyle.Composite(options.DefaultStyles[logEntry.LogLevel], this.style);
         writer.SetStyle(in style);
     }
 }

@@ -1,3 +1,5 @@
+using System;
+
 namespace Kwerty.DviZe.Logging.Console;
 
 public readonly record struct DviZeConsoleStyle
@@ -31,23 +33,30 @@ public readonly record struct DviZeConsoleStyle
 
     public bool? Hidden { get; init; }
 
-    public static DviZeConsoleStyle Merge(DviZeConsoleStyle style1, DviZeConsoleStyle style2)
+    public static DviZeConsoleStyle Composite(params ReadOnlySpan<DviZeConsoleStyle> styles)
     {
-        return new DviZeConsoleStyle
+        var composite = new DviZeConsoleStyle();
+
+        foreach (var style in styles)
         {
-            ForegroundColor = style2.ForegroundColor ?? style1.ForegroundColor,
-            BackgroundColor = style2.BackgroundColor ?? style1.BackgroundColor,
-            ExtendBackgroundColorToEndOfLine = style2.ExtendBackgroundColorToEndOfLine ?? style1.ExtendBackgroundColorToEndOfLine,
-            SwapForegroundAndBackgroundColors = style2.SwapForegroundAndBackgroundColors ?? style1.SwapForegroundAndBackgroundColors,
-            BoldOrIntense = style2.BoldOrIntense ?? style1.BoldOrIntense,
-            Dim = style2.Dim ?? style1.Dim,
-            Italic = style2.Italic ?? style1.Italic,
-            UnderlineStyle = style2.UnderlineStyle ?? style1.UnderlineStyle,
-            UnderlineColor = style2.UnderlineColor ?? style1.UnderlineColor,
-            Strikethrough = style2.Strikethrough ?? style1.Strikethrough,
-            Overline = style2.Overline ?? style1.Overline,
-            Blink = style2.Blink ?? style1.Blink,
-            Hidden = style2.Hidden ?? style1.Hidden,
-        };
+            composite = new DviZeConsoleStyle
+            {
+                ForegroundColor = style.ForegroundColor ?? composite.ForegroundColor,
+                BackgroundColor = style.BackgroundColor ?? composite.BackgroundColor,
+                ExtendBackgroundColorToEndOfLine = style.ExtendBackgroundColorToEndOfLine ?? composite.ExtendBackgroundColorToEndOfLine,
+                SwapForegroundAndBackgroundColors = style.SwapForegroundAndBackgroundColors ?? composite.SwapForegroundAndBackgroundColors,
+                BoldOrIntense = style.BoldOrIntense ?? composite.BoldOrIntense,
+                Dim = style.Dim ?? composite.Dim,
+                Italic = style.Italic ?? composite.Italic,
+                UnderlineStyle = style.UnderlineStyle ?? composite.UnderlineStyle,
+                UnderlineColor = style.UnderlineColor ?? composite.UnderlineColor,
+                Strikethrough = style.Strikethrough ?? composite.Strikethrough,
+                Overline = style.Overline ?? composite.Overline,
+                Blink = style.Blink ?? composite.Blink,
+                Hidden = style.Hidden ?? composite.Hidden,
+            };
+        }
+
+        return composite;
     }
 }

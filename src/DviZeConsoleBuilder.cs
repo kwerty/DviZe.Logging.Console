@@ -60,11 +60,11 @@ public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConso
     }
 
     /// <summary>
-    /// Configures the base style, which every style is combined with when writing to the console.
+    /// Configures the base style, which every style is composited over when writing to the console.
     /// </summary>
     public DviZeConsoleBuilder<TTemplate> ConfigureBaseStyle(DviZeConsoleStyle style)
     {
-        optionsBuilder.Configure(options => options.BaseStyle = DviZeConsoleStyle.Merge(options.BaseStyle, style));
+        optionsBuilder.Configure(options => options.BaseStyle = DviZeConsoleStyle.Composite(options.BaseStyle, style));
         return this;
     }
 
@@ -83,7 +83,7 @@ public sealed class DviZeConsoleBuilder<TTemplate> where TTemplate : IDviZeConso
     public DviZeConsoleBuilder<TTemplate> ConfigureDefaultStyle(LogLevel logLevel, DviZeConsoleStyle style)
     {
         ArgumentOutOfRangeException.ThrowIfEqual(logLevel, LogLevel.None, nameof(logLevel));
-        optionsBuilder.Configure(options => options.DefaultStyles[logLevel] = DviZeConsoleStyle.Merge(options.DefaultStyles[logLevel], style));
+        optionsBuilder.Configure(options => options.DefaultStyles[logLevel] = DviZeConsoleStyle.Composite(options.DefaultStyles[logLevel], style));
         return this;
     }
 

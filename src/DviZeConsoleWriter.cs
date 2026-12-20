@@ -84,7 +84,7 @@ public sealed class DviZeConsoleWriter
             return;
         }
 
-        style = DviZeConsoleStyle.Merge(baseStyle, newStyle);
+        style = DviZeConsoleStyle.Composite(baseStyle, newStyle);
         isStyleOwed = true;
 
         styleCodes.Clear()

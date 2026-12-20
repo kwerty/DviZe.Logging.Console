@@ -30,12 +30,12 @@ internal sealed class DviZeConsoleConfigureOptions(ILoggerProviderConfiguration<
             options.TimestampFormat = section.GetValue(nameof(options.TimestampFormat), options.TimestampFormat);
             options.UseUtcTimestamp = section.GetValue(nameof(options.UseUtcTimestamp), options.UseUtcTimestamp);
             options.ColorBehavior = section.GetValue(nameof(options.ColorBehavior), options.ColorBehavior);
-            options.BaseStyle = DviZeConsoleStyle.Merge(options.BaseStyle, ParseStyle(section.GetSection(nameof(options.BaseStyle))));
+            options.BaseStyle = DviZeConsoleStyle.Composite(options.BaseStyle, ParseStyle(section.GetSection(nameof(options.BaseStyle))));
 
             foreach (var styleSection in section.GetSection(nameof(options.DefaultStyles)).GetChildren())
             {
                 var logLevel = Enum.Parse<LogLevel>(styleSection.Key, ignoreCase: true);
-                options.DefaultStyles[logLevel] = DviZeConsoleStyle.Merge(options.DefaultStyles[logLevel], ParseStyle(styleSection));
+                options.DefaultStyles[logLevel] = DviZeConsoleStyle.Composite(options.DefaultStyles[logLevel], ParseStyle(styleSection));
             }
         }
 
