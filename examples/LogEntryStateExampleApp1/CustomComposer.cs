@@ -10,7 +10,7 @@ public class CustomComposer : DviZeConsoleComposer, IDviZeConsoleComposer<IDefau
     {
         // Extracting structured logging key/value pairs and displaying them in the scope block.
 
-        if (logEntry.State is IReadOnlyList<KeyValuePair<string, object>> keyValuePairs)
+        if (logEntry.TryGetState<IReadOnlyList<KeyValuePair<string, object>>>(out var keyValuePairs))
         {
             foreach (var item in keyValuePairs)
             {
