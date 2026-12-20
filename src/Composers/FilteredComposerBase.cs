@@ -1,10 +1,9 @@
-using Kwerty.DviZe.Logging.Console.Templates;
 using System;
 
 namespace Kwerty.DviZe.Logging.Console.Composers;
 
 public abstract class FilteredComposerBase<TTemplate>
-    : DviZeConsoleComposer, IDviZeConsoleComposer<TTemplate> where TTemplate : IDefaultTemplate
+    : DviZeConsoleComposer, IDviZeConsoleComposer<TTemplate> where TTemplate : IDviZeConsoleTemplate
 {
     protected readonly FilteringCriteria filteringCriteria;
 
