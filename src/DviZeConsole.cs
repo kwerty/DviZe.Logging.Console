@@ -40,7 +40,8 @@ public sealed class DviZeConsole<TTemplate> : ConsoleFormatter, IDisposable wher
         var options = this.options; // Snapshot.
         var namespaceResolver = DviZeConsoleNamespaceResolver.GetResolver(options.LoggerCategoriesAreUnbounded);
 
-        if (logEntry.State is BufferedLogRecord bufferedRecord)
+        if (!typeof(TState).IsValueType // Avoids unnecessary boxing.
+            && logEntry.State is BufferedLogRecord bufferedRecord)
         {
             var dviZeLogEntry = new DviZeConsoleLogEntry<object>(scopeProvider: null, namespaceResolver)
             {
