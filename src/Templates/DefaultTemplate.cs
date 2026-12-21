@@ -53,7 +53,12 @@ public sealed class DefaultTemplate : DviZeConsoleTemplate, IDefaultTemplate
         }
 
         logLevelField.Write(in logEntry, writer);
-        writer.Write(' ');
+
+        if (categoryField.HasValue(in logEntry)
+            || eventIdField.HasValue(in logEntry))
+        {
+            writer.Write(' ');
+        }
 
         if (categoryField.HasValue(in logEntry))
         {
