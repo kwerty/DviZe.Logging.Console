@@ -1,5 +1,8 @@
 namespace Kwerty.DviZe.Logging.Console.Templates.Components;
 
+/// <summary>
+/// A component that sets an ANSI style.
+/// </summary>
 public class AnsiStyle(DviZeConsoleStyle initial = default) : DviZeConsoleTemplate, IStyleComponent
 {
     protected DviZeConsoleStyle style;
@@ -75,8 +78,11 @@ public class AnsiStyle(DviZeConsoleStyle initial = default) : DviZeConsoleTempla
         set => style = style with { Hidden = value };
     }
 
+    public virtual DviZeConsoleStyle GetEffectiveStyle<TState>(in DviZeConsoleLogEntry<TState> logEntry) => style;
+
     public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
-        writer.SetStyle(in style);
+        var effectiveStyle = GetEffectiveStyle(in logEntry);
+        writer.SetStyle(in effectiveStyle);
     }
 }
