@@ -2,7 +2,8 @@
 
 A custom `ConsoleFormatter` for the .NET `ConsoleLoggerProvider`, unlocking extensive customization without sacrificing hot-path performance. Targets .NET 10. Written in C#.
 
-![DviZeConsole in Windows Terminal](docs/DviZeConsole.webp)
+![DviZeConsole in Windows Terminal](docs/DviZeConsole.webp)\
+*[AdvancedUsageExampleApp1](examples/AdvancedUsageExampleApp1/) – What's Uptime? A make-believe endpoint monitor.*
 
 ## Features
 
@@ -95,5 +96,5 @@ public class YourCustomComposer : DviZeConsoleComposer, IDviZeConsoleComposer<Yo
 - [CustomTemplateExampleApp1](examples/CustomTemplateExampleApp1/): writing your own template.
 - [CustomComposerExampleApp1](examples/CustomComposerExampleApp1/): writing your own composers.
 - [LogEntryStateExampleApp1](examples/LogEntryStateExampleApp1/): surfacing structured logging key/value pairs and log entry state.
-- [AdvancedUsageExampleApp1](examples/AdvancedUsageExampleApp1/): the same app seen in the recording above.
+- [AdvancedUsageExampleApp1](examples/AdvancedUsageExampleApp1/): a make-believe endpoint monitor.
 - [BufferingExampleApp1](examples/BufferingExampleApp1/): plays nicely with Microsoft's log buffering.
