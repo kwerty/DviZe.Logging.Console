@@ -1,5 +1,5 @@
-﻿// Copied from dotnet source.
-// https://github.com/dotnet/roslyn/blob/main/src/Compilers/Core/Portable/InternalUtilities/UnicodeCharacterUtilities.cs
+﻿// Copied from the source of .NET 10.0.16.
+// https://github.com/dotnet/dotnet/blob/v10.0.16/src/roslyn/src/Compilers/Core/Portable/InternalUtilities/UnicodeCharacterUtilities.cs
 
 #nullable enable
 using RoslynString = System.String; // Modern .NET doesn't need Roslyn's compat wrapper.
