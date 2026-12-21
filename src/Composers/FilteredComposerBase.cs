@@ -7,7 +7,7 @@ public abstract class FilteredComposerBase<TTemplate>
 {
     protected readonly FilteringCriteria filteringCriteria;
 
-    public FilteredComposerBase(FilteringCriteria filteringCriteria)
+    protected FilteredComposerBase(FilteringCriteria filteringCriteria)
     {
         ArgumentNullException.ThrowIfNull(filteringCriteria, nameof(filteringCriteria));
         this.filteringCriteria = filteringCriteria;
