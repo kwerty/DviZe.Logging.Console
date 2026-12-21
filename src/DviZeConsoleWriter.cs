@@ -70,21 +70,22 @@ public sealed class DviZeConsoleWriter
     /// <summary>
     /// Sets the style for the rest of the block.
     /// </summary>
-    public void SetStyle(in DviZeConsoleStyle style) => SetStyleCore(in style);
+    /// <param name="compound"><see langword="true"/> to composite the style over the current one.</param>
+    public void SetStyle(in DviZeConsoleStyle style, bool compound = false) => SetStyleCore(in style, compound);
 
     /// <summary>
     /// Resets the block's style.
     /// </summary>
     public void ResetStyle() => SetStyleCore(default);
 
-    void SetStyleCore(in DviZeConsoleStyle newStyle)
+    void SetStyleCore(in DviZeConsoleStyle newStyle, bool compound = false)
     {
         if (!isColorEnabled)
         {
             return;
         }
 
-        style = DviZeConsoleStyle.Composite(baseStyle, newStyle);
+        style = DviZeConsoleStyle.Composite(compound ? style : baseStyle, newStyle);
         isStyleOwed = true;
 
         styleCodes.Clear()
