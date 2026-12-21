@@ -17,7 +17,7 @@ public abstract class ValueComponentBase<T> : DviZeConsoleTemplate
 
     public bool HasValue<TState>(in DviZeConsoleLogEntry<TState> logEntry)
     {
-        return GetValue(in logEntry) != null;
+        return GetEffectiveValue(in logEntry) != null;
     }
 
     protected void SetValue(T value)
@@ -26,7 +26,7 @@ public abstract class ValueComponentBase<T> : DviZeConsoleTemplate
         isResolved = true;
     }
 
-    protected T GetValue<TState>(in DviZeConsoleLogEntry<TState> logEntry)
+    public T GetEffectiveValue<TState>(in DviZeConsoleLogEntry<TState> logEntry)
     {
         if (!isResolved)
         {

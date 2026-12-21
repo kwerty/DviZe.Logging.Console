@@ -11,7 +11,7 @@ public sealed class DefaultEventIdField : ValueComponentBase<EventId?>, IEventId
 
     public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
-        var eventId = GetValue(in logEntry);
+        var eventId = GetEffectiveValue(in logEntry);
         if (eventId.HasValue)
         {
             writer.Write(eventId.Value.Id);

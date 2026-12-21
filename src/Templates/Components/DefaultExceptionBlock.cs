@@ -11,7 +11,7 @@ public sealed class DefaultExceptionBlock : ValueComponentBase<string>, IExcepti
 
     public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
-        var exceptionString = GetValue(in logEntry);
+        var exceptionString = GetEffectiveValue(in logEntry);
         if (exceptionString != null)
         {
             foreach (var line in exceptionString.AsSpan().EnumerateLines())

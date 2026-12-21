@@ -9,7 +9,7 @@ public sealed class DefaultCategoryField : ValueComponentBase<string>, ICategory
 
     public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
-        var category = GetValue(in logEntry);
+        var category = GetEffectiveValue(in logEntry);
         if (category != null)
         {
             writer.Write(category);

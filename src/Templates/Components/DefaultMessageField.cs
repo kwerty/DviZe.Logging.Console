@@ -9,7 +9,7 @@ public sealed class DefaultMessageField : ValueComponentBase<string>, IMessageCo
 
     public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
-        var message = GetValue(in logEntry);
+        var message = GetEffectiveValue(in logEntry);
         if (message != null)
         {
             writer.Write(message);

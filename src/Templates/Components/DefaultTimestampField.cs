@@ -11,7 +11,7 @@ public sealed class DefaultTimestampField : ValueComponentBase<DateTimeOffset?>,
 
     public override void Write<TState>(in DviZeConsoleLogEntry<TState> logEntry, DviZeConsoleWriter writer)
     {
-        var timestamp = GetValue(in logEntry);
+        var timestamp = GetEffectiveValue(in logEntry);
         if (timestamp.HasValue)
         {
             writer.Write(timestamp.Value, options.TimestampFormat);
