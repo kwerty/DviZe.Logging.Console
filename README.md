@@ -95,4 +95,5 @@ public class YourCustomComposer : DviZeConsoleComposer, IDviZeConsoleComposer<Yo
 - [CustomTemplateExampleApp1](examples/CustomTemplateExampleApp1/): writing your own template.
 - [CustomComposerExampleApp1](examples/CustomComposerExampleApp1/): writing your own composers.
 - [LogEntryStateExampleApp1](examples/LogEntryStateExampleApp1/): surfacing structured logging key/value pairs and log entry state.
+- [AdvancedUsageExampleApp1](examples/AdvancedUsageExampleApp1/): the same app seen in the recording above.
 - [BufferingExampleApp1](examples/BufferingExampleApp1/): plays nicely with Microsoft's log buffering.

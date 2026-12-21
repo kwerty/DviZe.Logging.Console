@@ -70,6 +70,7 @@ public sealed class DviZeConsoleWriter
     /// <summary>
     /// Sets the style for the rest of the block.
     /// </summary>
+    /// <param name="style">The style, composited over the base style.</param>
     /// <param name="compound"><see langword="true"/> to composite the style over the current one.</param>
     public void SetStyle(in DviZeConsoleStyle style, bool compound = false) => SetStyleCore(in style, compound);
 
