@@ -20,7 +20,7 @@ A custom `ConsoleFormatter` for the .NET `ConsoleLoggerProvider`, unlocking exte
 
 ```csharp
 // Installing DviZeConsole with a custom template.
-// You can omit TTemplate if you just want to use the built-in DefaultTemplate.
+// Defaults to DefaultTemplate when TTemplate is omitted.
 loggingBuilder.AddDviZeConsole<YourCustomTemplate>(consoleBuilder =>
 {
     consoleBuilder
@@ -72,9 +72,9 @@ public class YourCustomTemplate : DviZeConsoleTemplate, IDefaultTemplate
 }
 
 // A custom composer which inspects log entry state (TState) for a sensitive-material flag and redacts the message accordingly.
-public class YourCustomComposer : DviZeConsoleComposer, IDviZeConsoleComposer<IDefaultTemplate>
+public class YourCustomComposer : DviZeConsoleComposer, IDviZeConsoleComposer<YourCustomTemplate>
 {
-    public void Compose<TState>(in DviZeConsoleLogEntry<TState> logEntry, IDefaultTemplate template)
+    public void Compose<TState>(in DviZeConsoleLogEntry<TState> logEntry, YourCustomTemplate template)
     {
         if (logEntry.TryGetState<YourCustomLogState>(out var customLogState)
             && customLogState.ContainsSensitiveMaterial)
