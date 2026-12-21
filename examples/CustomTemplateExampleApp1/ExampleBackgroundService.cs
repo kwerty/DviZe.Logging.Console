@@ -28,7 +28,7 @@ public class ExampleBackgroundService(ILogger<ExampleBackgroundService> logger) 
         {
             using (logger.BeginScope("Example scope 2."))
             {
-                logger.LogInformation("This is message with scope info.");
+                logger.LogInformation("This is a message with scope info.");
             }
         }
 
