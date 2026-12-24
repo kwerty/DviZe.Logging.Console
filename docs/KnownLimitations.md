@@ -44,5 +44,5 @@ classic Windows conhost.
 DviZeConsole only formats what's logged through `ILogger`. It isn't meant for building interactive console apps, and
 there are no plans to change that.
 
-The `DviZeConsoleWriter` class that templates write through was designed with this use in mind, but how it would be
-synchronized with the logger's own writes hasn't been explored.
+A console app that draws its own UI (scrollbars, prompts, etc..) can display DviZeConsole's output with its own
+`ILoggerProvider`.

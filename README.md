@@ -1,6 +1,6 @@
-# DviZeConsole
+# DviZe.Logging.Console
 
-A custom `ConsoleFormatter` for the .NET `ConsoleLoggerProvider`, unlocking extensive customization without sacrificing hot-path performance. Targets .NET 10. Written in C#.
+DviZeConsole is a custom `ConsoleFormatter` for the .NET `ConsoleLoggerProvider`, unlocking extensive customization without sacrificing hot-path performance. Targets .NET 10. Written in C#.
 
 ![DviZeConsole in Windows Terminal](docs/DviZeConsole.webp)\
 *[AdvancedUsageExampleApp1](examples/AdvancedUsageExampleApp1/) – What's Uptime? A make-believe endpoint monitor.*
