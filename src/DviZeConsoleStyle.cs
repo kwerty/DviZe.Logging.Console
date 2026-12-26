@@ -8,9 +8,6 @@ public readonly record struct DviZeConsoleStyle
 
     public DviZeConsoleColor? BackgroundColor { get; init; }
 
-    /// <summary>
-    /// Whether the background extends to the end of the line.
-    /// </summary>
     public bool? ExtendBackgroundColorToEndOfLine { get; init; }
 
     public bool? SwapForegroundAndBackgroundColors { get; init; }
